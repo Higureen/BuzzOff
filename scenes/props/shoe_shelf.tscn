@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://deo2mpxajwa6j"]
+
+[ext_resource type="PackedScene" uid="uid://b1b0bppo1m7ew" path="res://assets/models/furniture/smallshelf.glb" id="1_ujouy"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4hohv"]
+size = Vector3(4.057007, 1.2371826, 1.8134155)
+
+[node name="Root Scene" unique_id=604740094 instance=ExtResource("1_ujouy")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="RootNode" parent_id_path=PackedInt32Array(32988883) index="1" unique_id=745477774]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RootNode/StaticBody3D" index="0" unique_id=713143865]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.034973145, 0.11859131, -0.013813794)
+shape = SubResource("BoxShape3D_4hohv")

@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://b1vxhgqv5d0l8"]
+
+[ext_resource type="PackedScene" uid="uid://cyalqukyw64xn" path="res://assets/models/furniture/stove.glb" id="1_bocw4"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_54o2j"]
+size = Vector3(0.42681885, 0.465271, 0.45825195)
+
+[node name="stove" unique_id=584702616 instance=ExtResource("1_bocw4")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." index="3" unique_id=2114914335]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" index="0" unique_id=184530574]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.20421565, 0.23544312, 0.23115796)
+shape = SubResource("BoxShape3D_54o2j")

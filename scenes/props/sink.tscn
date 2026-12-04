@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://mvcnwskdekbd"]
+
+[ext_resource type="PackedScene" uid="uid://bbvvr2dd7c22g" path="res://assets/models/furniture/sink.glb" id="1_tnx7w"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_l641r"]
+size = Vector3(0.4255371, 0.46472168, 0.44256592)
+
+[node name="sink" unique_id=38115264 instance=ExtResource("1_tnx7w")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." index="3" unique_id=327066411]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" index="0" unique_id=319867098]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.21618652, 0.22698975, 0.22610474)
+shape = SubResource("BoxShape3D_l641r")

@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://761gjntuublp"]
+
+[ext_resource type="PackedScene" uid="uid://b6fwf1clvb0np" path="res://assets/models/furniture/fridge.glb" id="1_ipvyg"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sp1gv"]
+size = Vector3(0.56518555, 0.83706665, 0.39160156)
+
+[node name="fridge" unique_id=231715623 instance=ExtResource("1_ipvyg")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." index="4" unique_id=437743145]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" index="0" unique_id=1896485420]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.26257324, 0.5045929, 0.13720703)
+shape = SubResource("BoxShape3D_sp1gv")

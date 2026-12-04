@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://oqwk4idjv1ct"]
+
+[ext_resource type="PackedScene" uid="uid://che1ifxgtgeht" path="res://assets/models/furniture/Coat rack by jeremy - 7TegTC5DiEH.glb" id="1_qr82k"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_eadcn"]
+radius = 0.6489258
+height = 11.497803
+
+[node name="Coat rack by jeremy - 7TegTC5DiEH" unique_id=1868407956 instance=ExtResource("1_qr82k")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." index="1" unique_id=1417622490]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" index="0" unique_id=1693415521]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.118227124, 4.5162354, -0.025401592)
+shape = SubResource("CapsuleShape3D_eadcn")

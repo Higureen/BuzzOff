@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://cc2pu70vq360o"]
+
+[ext_resource type="PackedScene" uid="uid://cn85wdxfry0h6" path="res://assets/models/furniture/Table by Hunter Paramore - 7qAyGZnerYt.glb" id="1_au8ga"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ca4qx"]
+size = Vector3(1.6907959, 1.0023804, 1.1564636)
+
+[node name="Table by Hunter Paramore - 7qAyGZnerYt" unique_id=623118033 instance=ExtResource("1_au8ga")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." index="1" unique_id=36556334]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" index="0" unique_id=1194534986]
+transform = Transform3D(1, 0, 0, 0, 0.80246234, 0, 0, 0, 0.87242633, 0.022155762, -0.2729812, -0.0024937503)
+shape = SubResource("BoxShape3D_ca4qx")

@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://bbo8en1pkgub4"]
+
+[ext_resource type="PackedScene" uid="uid://ca1qy343kta53" path="res://assets/models/furniture/Bachelor Dresser by Zsky - gZpZXM2NtQ.glb" id="1_cmbxj"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_n734s"]
+size = Vector3(1, 0.78564453, 0.52404785)
+
+[node name="Root Scene" unique_id=769499957 instance=ExtResource("1_cmbxj")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="RootNode" parent_id_path=PackedInt32Array(1916579661) index="4" unique_id=1644832233]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RootNode/StaticBody3D" index="0" unique_id=1860329554]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0031738281, -0.17407733)
+shape = SubResource("BoxShape3D_n734s")

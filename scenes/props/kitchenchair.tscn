@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://nfwc152nnvf"]
+
+[ext_resource type="PackedScene" uid="uid://d2oveuardg3sp" path="res://assets/models/furniture/kitchenchair.glb" id="1_e8o6e"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nji1m"]
+size = Vector3(0.24524689, 0.62976074, 0.256958)
+
+[node name="kitchenchair" unique_id=1077198374 instance=ExtResource("1_e8o6e")]
+
+[node name="Wooden_chair_01_Cube_035" parent="." index="0" unique_id=963440274]
+transform = Transform3D(0.02, 0, 0, 0, 0.02, 0, 0, 0, 0.02, 0, 0, 0)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." index="1" unique_id=1654241181]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" index="0" unique_id=27555493]
+transform = Transform3D(0.73622346, 0, 0, 0, 0.73622346, 0, 0, 0, 0.73622346, -0.0045397514, 0.10384597, -0.009751007)
+shape = SubResource("BoxShape3D_nji1m")

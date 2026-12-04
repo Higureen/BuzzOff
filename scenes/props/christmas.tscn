@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dq7qt7k4700gd"]
+
+[ext_resource type="PackedScene" uid="uid://by5x0ojmj6ibw" path="res://assets/models/furniture/christmas.glb" id="1_d34oc"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_itvk1"]
+radius = 0.21582031
+height = 0.98168945
+
+[node name="christmas" unique_id=906125482 instance=ExtResource("1_d34oc")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." index="7" unique_id=1743456799]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" index="0" unique_id=1959849244]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01008302, 0.1854248, 0.028196394)
+shape = SubResource("CapsuleShape3D_itvk1")

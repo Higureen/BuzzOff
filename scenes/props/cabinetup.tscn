@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://b66buxbb303io"]
+
+[ext_resource type="PackedScene" uid="uid://dmwr8ncvu2g7y" path="res://assets/models/furniture/cabinetup.glb" id="1_iq4v0"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ifk6o"]
+size = Vector3(0.41671753, 0.43267822, 0.22998047)
+
+[node name="cabinetup" unique_id=1118780252 instance=ExtResource("1_iq4v0")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." index="4" unique_id=1543954228]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" index="0" unique_id=2088245550]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.22117615, 0.18460083, 0.103271484)
+shape = SubResource("BoxShape3D_ifk6o")

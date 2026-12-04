@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://d2hwxoviiwg5l"]
+
+[ext_resource type="PackedScene" uid="uid://gem6s5u08gak" path="res://assets/models/furniture/plant.glb" id="1_dnqvr"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0ouna"]
+size = Vector3(0.3154297, 1.0062256, 0.28393555)
+
+[node name="Root Scene" unique_id=1954203801 instance=ExtResource("1_dnqvr")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="RootNode" parent_id_path=PackedInt32Array(1612809814) index="1" unique_id=636480320]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RootNode/StaticBody3D" index="0" unique_id=335163264]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5066487, 0.56658936, -0.067993164)
+shape = SubResource("BoxShape3D_0ouna")

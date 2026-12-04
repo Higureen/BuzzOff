@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://f1vvuo65jch6"]
+
+[ext_resource type="PackedScene" uid="uid://2htc6th0ebjy" path="res://assets/models/furniture/main_door.glb" id="1_e2eho"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mkg38"]
+size = Vector3(372.2934, 398.91647, 52.506847)
+
+[node name="main_door" unique_id=897876464 instance=ExtResource("1_e2eho")]
+transform = Transform3D(0.001, 0, 0, 0, 0.001, 0, 0, 0, 0.001, 0, 0, 0)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." index="5" unique_id=1768515748]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" index="0" unique_id=1379603044]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7342174, 187.80238, -3.2219267)
+shape = SubResource("BoxShape3D_mkg38")

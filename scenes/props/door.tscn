@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://v5jygduiegyi"]
+
+[ext_resource type="PackedScene" uid="uid://bk33jsj74igqa" path="res://assets/models/furniture/Door-ihXwSN12P1.glb" id="1_5e0ln"]
+[ext_resource type="Script" uid="uid://dfqgpp4aawkhb" path="res://scripts/door.gd" id="1_yepiq"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yepiq"]
+size = Vector3(1.7648315, 4.1641846, 0.26174927)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_yepiq"]
+height = 0.43359375
+radius = 0.07
+
+[node name="door" type="Node3D" unique_id=1697759745]
+script = ExtResource("1_yepiq")
+
+[node name="Root Scene" parent="." unique_id=1131377998 instance=ExtResource("1_5e0ln")]
+
+[node name="DoorBody" type="StaticBody3D" parent="." unique_id=1370086305]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DoorBody" unique_id=297992520]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8579407, 2.1129396, 0.007888794)
+shape = SubResource("BoxShape3D_yepiq")
+
+[node name="Knob" type="Area3D" parent="." unique_id=1996850926]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Knob" unique_id=1064866048]
+transform = Transform3D(1.9106855e-15, 4.371139e-08, 1, 1, -4.371139e-08, 0, 4.371139e-08, 1, -4.371139e-08, -1.6081076, 1.8334191, 0.0079802275)
+shape = SubResource("CylinderShape3D_yepiq")
+
+[node name="StatusLabel" type="Label3D" parent="." unique_id=808822556]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9456702, 2.4260054, -0.5321505)
+billboard = 1
+font_size = 64

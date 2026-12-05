@@ -2,6 +2,7 @@ extends Node
 
 signal game_data_changed
 signal run_ended
+signal waves_changed
 
 const MAX_HEALTH: int = 5
 const BITE_COOLDOWN: float = 2.0
@@ -31,7 +32,7 @@ var wave_number: int = 0
 var run_active: bool = false
 var high_score: int = 0
 var score_history: Array[Dictionary] = []
-
+var waves_survived: int = 0
 var killed_count: int = 0
 var mosquitoes_left: int = 0
 var money: int = 0
@@ -76,6 +77,9 @@ func start_round(count: int) -> void:
 	health = MAX_HEALTH
 	elapsed_time = 0.0
 	wave_number = 1
+	waves_survived = 0
+	waves_changed.emit()
+
 	_bite_cooldown_left = 0.0
 	run_active = count > 0
 	killed_count = 0
@@ -102,6 +106,11 @@ func mosquito_killed(reward: int = 1) -> void:
 	mosquitoes_left -= 1
 	money += reward
 	killed_count += 1
+
+	if mosquitoes_left == 0:
+		waves_survived += 1
+		waves_changed.emit()
+
 	game_data_changed.emit()
 
 
@@ -232,3 +241,9 @@ func buy_item(id: String) -> bool:
 	unlocked_items.append(id)
 	game_data_changed.emit()
 	return true
+
+func _unhandled_key_input(event):
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_N:
+		waves_survived += 1
+		print("waves_survived = ", waves_survived)
+		waves_changed.emit()

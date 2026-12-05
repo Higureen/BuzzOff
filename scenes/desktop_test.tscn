@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://dse052p3ppiuy" path="res://scenes/world.tscn" id="1_c54ik"]
 [ext_resource type="Script" uid="uid://b5wkeqhrvx0i7" path="res://scripts/vr_game.gd" id="1_qhnx8"]
 [ext_resource type="Script" uid="uid://cunogl60titsl" path="res://scripts/desktop_camera.gd" id="2_el817"]
-[ext_resource type="Script" uid="uid://ctor2pirlwvn4" path="res://scripts/desktop_tools.gd" id="4_o5noo"]
+[ext_resource type="Script" path="res://scripts/desktop_tools.gd" id="4_o5noo"]
 [ext_resource type="PackedScene" uid="uid://bb10qp53omowi" path="res://scenes/tools/flashlight.tscn" id="4_s7yox"]
 [ext_resource type="PackedScene" uid="uid://dllrsodf4nok0" path="res://scenes/tools/newspaper.tscn" id="5_o5noo"]
 [ext_resource type="PackedScene" uid="uid://fqqoq6ekuxfr" path="res://scenes/pause_menu.tscn" id="7_o5noo"]

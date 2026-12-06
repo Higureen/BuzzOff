@@ -119,9 +119,6 @@ size = Vector3(18, 5.6, 0.4)
 margin = 0.115
 size = Vector3(13.850904, 5.6, 0.4)
 
-[sub_resource type="BoxMesh" id="BoxMesh_1bvp3"]
-size = Vector3(0.5, 0.5, 0.5)
-
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_q5onr"]
 load_path = "res://.godot/imported/Wallpaper002A_1K-JPG_Color.jpg-5c9b38a616337b9049977e42507faed8.s3tc.ctex"
 
@@ -373,15 +370,6 @@ transform = Transform3D(1, 0, 1.4210855e-14, 0, 1.0000001, 0, -1.4210855e-14, 0,
 
 [node name="TimeLabel" type="Label3D" parent="InfoBoard" unique_id=344235833]
 
-[node name="TestCube" type="MeshInstance3D" parent="." unique_id=977949471]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, -2)
-mesh = SubResource("BoxMesh_1bvp3")
-
-[node name="Label3D" type="Label3D" parent="." unique_id=327401917]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -2)
-modulate = Color(1, 0.43529412, 1, 1)
-text = "BuzzOff"
-
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=177959942]
 transform = Transform3D(1, 0, 0, 0, 0.49999997, 0.86602545, 0, -0.86602545, 0.49999997, 0, 3.0654154, 0)
 light_energy = 0.3
@@ -520,10 +508,6 @@ shape = SubResource("BoxShape3D_2lf6f")
 
 [node name="MosquitoSystem" type="Node3D" parent="." unique_id=1009413021]
 script = ExtResource("17_lakw3")
-mosquito_count = 1
-fly_chance = 0.0
-min_per_wave = 1
-max_per_wave = 1
 
 [node name="SpawnPoints" type="Node3D" parent="MosquitoSystem" unique_id=1872844118]
 
@@ -584,18 +568,28 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.26931262, 4.2422223)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.890936, 3.820023, -1.6126518)
 
 [node name="Room3SpawnPoints" type="Node3D" parent="MosquitoSystem" unique_id=30212496]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1207256, 0, -17.43331)
 
 [node name="Marker3D" type="Marker3D" parent="MosquitoSystem/Room3SpawnPoints" unique_id=1492058665]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4533281, 3.2340312, -2.1992168)
 
 [node name="Marker3D2" type="Marker3D" parent="MosquitoSystem/Room3SpawnPoints" unique_id=1719136407]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.364379, 4.132792, -9.470942)
 
 [node name="Marker3D3" type="Marker3D" parent="MosquitoSystem/Room3SpawnPoints" unique_id=1689948169]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.950633, 4.7759156, 0)
 
 [node name="Room3PerchPoints" type="Node3D" parent="MosquitoSystem" unique_id=786269773]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1207256, 0, -17.43331)
 
 [node name="Marker3D" type="Marker3D" parent="MosquitoSystem/Room3PerchPoints" unique_id=223661448]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.999151, 3.795648, 3.9644794)
 
 [node name="Marker3D2" type="Marker3D" parent="MosquitoSystem/Room3PerchPoints" unique_id=1724970574]
+transform = Transform3D(-0.5179672, 0.85540044, 0, -0.85540044, -0.5179672, 0, 0, 0, 1, 14.133842, 4.407744, -9.46628)
+
+[node name="Marker3D3" type="Marker3D" parent="MosquitoSystem/Room3PerchPoints" unique_id=191336429]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.4258747, 3.6529846, 5.738447)
 
 [node name="Mosquitoes" type="Node3D" parent="MosquitoSystem" unique_id=636166136]
 

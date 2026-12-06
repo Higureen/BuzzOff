@@ -9,7 +9,8 @@ const BITE_COOLDOWN: float = 2.0
 const SCORE_PATH := "user://scores.cfg"
 const HISTORY_LIMIT: int = 5
 const DEFAULT_UNLOCKED: Array[String] = ["ball", "flashlight", "newspaper"]
-
+const WAVES_PER_ROOM: int = 5
+const TOTAL_ROOMS: int = 3
 
 const KILL_SOUNDS := {
 	"newspaper": {"path": "res://assets/audio/laikrascio.mp3", "volume": 0.0},
@@ -40,7 +41,8 @@ var current_weapon: String = ""
 var shop_open: bool = false
 var selected_item: String = "newspaper"
 var unlocked_items: Array[String] = ["ball", "flashlight", "newspaper"]
-
+var room_number: int = 1
+var has_won: bool = false
 var _bite_cooldown_left: float = 0.0
 
 
@@ -73,6 +75,8 @@ func _physics_process(delta: float) -> void:
 
 
 func start_round(count: int) -> void:
+	room_number = 1
+	has_won = false
 	mosquitoes_left = maxi(count, 0)
 	health = MAX_HEALTH
 	elapsed_time = 0.0
@@ -111,8 +115,11 @@ func mosquito_killed(reward: int = 1) -> void:
 		waves_survived += 1
 		waves_changed.emit()
 
-	game_data_changed.emit()
+	if waves_survived >= WAVES_PER_ROOM * TOTAL_ROOMS:
+		win_run()
+		return
 
+	game_data_changed.emit()
 
 func fly_killed(health_reward: int = 1, coin_reward: int = 5) -> void:
 	if not run_active:
@@ -151,6 +158,7 @@ func _save_result() -> void:
 		"kills": killed_count,
 		"seconds": int(elapsed_time),
 		"wave": wave_number,
+		"won": has_won,
 	})
 
 	if score_history.size() > HISTORY_LIMIT:
@@ -247,3 +255,13 @@ func _unhandled_key_input(event):
 		waves_survived += 1
 		print("waves_survived = ", waves_survived)
 		waves_changed.emit()
+		
+func win_run() -> void:
+	if not run_active:
+		return
+
+	has_won = true
+	run_active = false
+	_save_result()
+	game_data_changed.emit()
+	run_ended.emit()

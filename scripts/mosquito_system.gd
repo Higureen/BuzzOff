@@ -13,10 +13,11 @@ var _wave_wait: float = -1.0
 var _restarting: bool = false
 var _perch_owners: Dictionary = {}
 
-@onready var spawn_points: Node3D = $SpawnPoints
-@onready var perch_points: Node3D = $PerchPoints
-@onready var mosquitoes: Node3D = $Mosquitoes
+var _active_room: int = 1
+var spawn_points: Node3D
+var perch_points: Node3D
 
+@onready var mosquitoes: Node3D = $Mosquitoes
 
 func _ready() -> void:
 	restart_round()
@@ -37,6 +38,10 @@ func restart_round() -> void:
 	for enemy in mosquitoes.get_children():
 		mosquitoes.remove_child(enemy)
 		enemy.queue_free()
+
+	if not _select_room(1):
+		_restarting = false
+		return
 
 	GameManager.start_round(spawn_wave(mosquito_count, 1))
 	_restarting = false
@@ -81,9 +86,10 @@ func _process(delta: float) -> void:
 	if _restarting or not GameManager.run_active:
 		return
 
-	# Pirmas kambarys baigtas:
-	# penkios bangos tikrai nukautos, nauju nebekuriame.
-	if GameManager.waves_survived >= 5:
+	# Sustojame ties aktyvaus kambario riba: 5 arba 10.
+	if GameManager.waves_survived >= (
+		_active_room * GameManager.WAVES_PER_ROOM
+	):
 		_wave_wait = -1.0
 		return
 
@@ -108,6 +114,9 @@ func _process(delta: float) -> void:
 		if spawned > 0:
 			GameManager.add_wave(spawned)
 		else:
+			push_error(
+				"Wave could not spawn. Check the room spawn points."
+			)
 			GameManager.run_active = false
 
 func _exit_tree() -> void:
@@ -175,3 +184,76 @@ func _spawn_fly(marker: Node3D) -> void:
 	fly.habitat = self
 	fly.position = mosquitoes.to_local(marker.global_position)
 	mosquitoes.add_child(fly)
+
+func _select_room(number: int) -> bool:
+	var spawn_name := (
+		"SpawnPoints"
+		if number == 1
+		else "Room%dSpawnPoints" % number
+	)
+
+	var perch_name := (
+		"PerchPoints"
+		if number == 1
+		else "Room%dPerchPoints" % number
+	)
+
+	var next_spawn := get_node_or_null(spawn_name) as Node3D
+	var next_perch := get_node_or_null(perch_name) as Node3D
+	print("Sistema: ", get_path())
+	print("Ieškau: ", spawn_name, " ir ", perch_name)
+
+	for child in get_children():
+		print("Vaikas: [", child.name, "]")
+	if next_spawn == null or next_perch == null:
+		push_error(
+			"Missing room nodes: %s, %s"
+			% [spawn_name, perch_name]
+		)
+		return false
+
+	var markers := next_spawn.get_children().filter(
+		func(node): return node is Marker3D
+	)
+
+	if markers.is_empty():
+		push_error("Add Marker3D children to " + spawn_name)
+		return false
+
+	spawn_points = next_spawn
+	perch_points = next_perch
+	_active_room = number
+	GameManager.room_number = number
+	_perch_owners.clear()
+	return true
+
+
+func try_enter_room(number: int) -> void:
+	if _restarting or not GameManager.run_active:
+		return
+
+	# Galima pradeti tik sekanti kambari
+	if number != _active_room + 1:
+		return
+
+	if number > GameManager.TOTAL_ROOMS:
+		return
+
+	if GameManager.mosquitoes_left != 0:
+		return
+
+	# Ankstesnio kambario penkios bangos turi buti uzbaigtos.
+	if GameManager.waves_survived != (
+		_active_room * GameManager.WAVES_PER_ROOM
+	):
+		return
+
+	if not _select_room(number):
+		return
+
+	# Pasaliname senajame kambaryje likusia bonusine muse
+	for enemy in mosquitoes.get_children():
+		enemy.queue_free()
+
+	_wave_wait = wave_delay
+	GameManager.game_data_changed.emit()

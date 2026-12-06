@@ -35,6 +35,7 @@
 [ext_resource type="PackedScene" uid="uid://bbo8en1pkgub4" path="res://scenes/props/drawer.tscn" id="32_e75v4"]
 [ext_resource type="PackedScene" uid="uid://f1vvuo65jch6" path="res://scenes/props/main_door.tscn" id="33_8u370"]
 [ext_resource type="PackedScene" uid="uid://dn36hk0piepk" path="res://assets/models/furniture/Coat Rack by Kenney - E49wno0xUd.glb" id="34_rga7q"]
+[ext_resource type="Script" uid="uid://pr8ghvmol5qq" path="res://scripts/room_entry.gd" id="36_x2olw"]
 
 [sub_resource type="Environment" id="Environment_rwgxs"]
 ambient_light_source = 2
@@ -184,9 +185,8 @@ size = Vector3(18, 5.6, 0.4)
 [sub_resource type="BoxMesh" id="BoxMesh_l8ah6"]
 size = Vector3(18, 5.6, 0.4)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_rup4s"]
-margin = 0.115
-size = Vector3(14.567484, 5.6, 0.4)
+[sub_resource type="BoxShape3D" id="BoxShape3D_eo1xk"]
+size = Vector3(7.15, 5.6, 0.4)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_e75v4"]
 margin = 0.115
@@ -224,6 +224,12 @@ size = Vector3(20.80724, 0.2, 15.826949)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_4mrxx"]
 size = Vector3(1.6549377, 4.0687866, 0.24508667)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_l8ah6"]
+size = Vector3(3, 4.5, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hi6a0"]
+size = Vector3(3, 4.5, 1.5)
 
 [node name="World" type="Node3D" unique_id=167688059]
 
@@ -514,6 +520,10 @@ shape = SubResource("BoxShape3D_2lf6f")
 
 [node name="MosquitoSystem" type="Node3D" parent="." unique_id=1009413021]
 script = ExtResource("17_lakw3")
+mosquito_count = 1
+fly_chance = 0.0
+min_per_wave = 1
+max_per_wave = 1
 
 [node name="SpawnPoints" type="Node3D" parent="MosquitoSystem" unique_id=1872844118]
 
@@ -549,6 +559,44 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.012806177, 3.2851095, 8.04
 [node name="PerchBoard" type="Marker3D" parent="MosquitoSystem/PerchPoints" unique_id=293861392]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.422239, 3.137971, 5.2214956)
 
+[node name="Room2SpawnPoints" type="Node3D" parent="MosquitoSystem" unique_id=8176351]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -8.102157)
+
+[node name="Marker3D" type="Marker3D" parent="MosquitoSystem/Room2SpawnPoints" unique_id=2115938635]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.9722903, -2.9978943)
+
+[node name="Marker3D2" type="Marker3D" parent="MosquitoSystem/Room2SpawnPoints" unique_id=994008229]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.034802, 3.2045367, 2.8747296)
+
+[node name="Marker3D3" type="Marker3D" parent="MosquitoSystem/Room2SpawnPoints" unique_id=1276478212]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4262466, 3.164932, 3.0223608)
+
+[node name="Room2PerchPoints" type="Node3D" parent="MosquitoSystem" unique_id=756852629]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3045888, -9.273556)
+
+[node name="Marker3D" type="Marker3D" parent="MosquitoSystem/Room2PerchPoints" unique_id=940953891]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.440955, 2.9798284, 0)
+
+[node name="Marker3D2" type="Marker3D" parent="MosquitoSystem/Room2PerchPoints" unique_id=1047646628]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.26931262, 4.2422223)
+
+[node name="Marker3D3" type="Marker3D" parent="MosquitoSystem/Room2PerchPoints" unique_id=1929936851]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.890936, 3.820023, -1.6126518)
+
+[node name="Room3SpawnPoints" type="Node3D" parent="MosquitoSystem" unique_id=30212496]
+
+[node name="Marker3D" type="Marker3D" parent="MosquitoSystem/Room3SpawnPoints" unique_id=1492058665]
+
+[node name="Marker3D2" type="Marker3D" parent="MosquitoSystem/Room3SpawnPoints" unique_id=1719136407]
+
+[node name="Marker3D3" type="Marker3D" parent="MosquitoSystem/Room3SpawnPoints" unique_id=1689948169]
+
+[node name="Room3PerchPoints" type="Node3D" parent="MosquitoSystem" unique_id=786269773]
+
+[node name="Marker3D" type="Marker3D" parent="MosquitoSystem/Room3PerchPoints" unique_id=223661448]
+
+[node name="Marker3D2" type="Marker3D" parent="MosquitoSystem/Room3PerchPoints" unique_id=1724970574]
+
 [node name="Mosquitoes" type="Node3D" parent="MosquitoSystem" unique_id=636166136]
 
 [node name="Walls2" type="Node3D" parent="." unique_id=1009649559]
@@ -573,8 +621,8 @@ material_override = SubResource("StandardMaterial3D_e3hyu")
 mesh = SubResource("BoxMesh_l8ah6")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Walls2/Wall1" unique_id=1289594452]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0591183, 0, 0)
-shape = SubResource("BoxShape3D_rup4s")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.701, 0, 0)
+shape = SubResource("BoxShape3D_eo1xk")
 
 [node name="CollisionShape3D3" type="CollisionShape3D" parent="Walls2/Wall1" unique_id=235903190]
 transform = Transform3D(1.2186576, 0, 0, 0, 1, 0, 0, 0, 1.0000007, 5.007374, 0, 0)
@@ -778,3 +826,20 @@ shape = SubResource("BoxShape3D_4mrxx")
 
 [node name="Coat Rack by Kenney - E49wno0xUd" parent="." unique_id=67662496 instance=ExtResource("34_rga7q")]
 transform = Transform3D(-4, 0, -6.039832e-07, 0, 4, 0, 6.039832e-07, 0, -4, 9.7209425, 2.5458114, -10.572735)
+
+[node name="RoomEntry2" type="Area3D" parent="." unique_id=475698477 node_paths=PackedStringArray("mosquito_system")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.090339, 2.5929198, -6.735224)
+script = ExtResource("36_x2olw")
+mosquito_system = NodePath("../MosquitoSystem")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RoomEntry2" unique_id=233012825]
+shape = SubResource("BoxShape3D_l8ah6")
+
+[node name="RoomEntry3" type="Area3D" parent="." unique_id=912832266 node_paths=PackedStringArray("mosquito_system")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.534995, 2.3090253, -13.1290655)
+script = ExtResource("36_x2olw")
+room_number = 3
+mosquito_system = NodePath("../MosquitoSystem")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RoomEntry3" unique_id=1044305521]
+shape = SubResource("BoxShape3D_hi6a0")

@@ -10,7 +10,17 @@ extends Node3D
 
 @onready var body_shape: CollisionShape3D = $DoorBody/CollisionShape3D
 @onready var label: Label3D = $StatusLabel
+@export var grab_distance: float = 0.25
 
+@onready var left_controller: XRController3D = (
+	get_tree().current_scene.get_node_or_null("XROrigin3D/LeftHand")
+)
+
+@onready var right_controller: XRController3D = (
+	get_tree().current_scene.get_node_or_null("XROrigin3D/RightHand")
+)
+
+@onready var knob_shape: CollisionShape3D = $Knob/CollisionShape3D
 var locked := false
 var haptic_cooldown := 0.0
 var closed_y := 0.0
@@ -86,33 +96,72 @@ func _hand_angle(h: XRController3D) -> float:
 	return atan2(v.x, v.z)
 
 
-func _process(delta):
-	haptic_cooldown -= delta
+func _process(delta: float) -> void:
+	haptic_cooldown = maxf(0.0, haptic_cooldown - delta)
 
 	if hand == null:
-		for h in hovering:
-			if h.is_button_pressed(grab_action):
-				if locked:
-					_locked_feedback(h)
-					continue
-				hand = h
-				grab_angle = _hand_angle(h)
-				angle_start = angle
-				if tween:
-					tween.kill()
-				break
-	else:
-		if not hand.is_button_pressed(grab_action):
-			hand = null
-		else:
-			var diff = angle_difference(grab_angle, _hand_angle(hand))
-			var lo = -open_angle if both_ways_vr else 0.0
-			var a = clamp(angle_start + diff * direction,
-					deg_to_rad(lo), deg_to_rad(open_angle))
-			_set_angle(a)
+		for controller in [left_controller, right_controller]:
+			if not is_instance_valid(controller):
+				continue
 
-	# solid only when (nearly) closed
-	body_shape.disabled = abs(angle) > deg_to_rad(5.0)
+			if not controller.get_is_active():
+				continue
+
+			var distance: float = controller.global_position.distance_to(
+				knob_shape.global_position
+			)
+
+			if distance > grab_distance:
+				continue
+
+			# "grip" yra soninio mygtuko nuspaudimo stiprumas
+			if controller.get_float("grip") < 0.6:
+				continue
+
+			if locked:
+				_locked_feedback(controller)
+				continue
+
+			hand = controller
+			grab_angle = _hand_angle(hand)
+			angle_start = angle
+
+			if tween:
+				tween.kill()
+
+			break
+
+	else:
+		if not is_instance_valid(hand):
+			hand = null
+
+		elif not hand.get_is_active():
+			hand = null
+
+		elif hand.get_float("grip") < 0.3:
+			hand = null
+
+		else:
+			var diff: float = angle_difference(
+				grab_angle,
+				_hand_angle(hand)
+			)
+
+			var minimum_angle: float = (
+				-deg_to_rad(open_angle)
+				if both_ways_vr
+				else 0.0
+			)
+
+			var new_angle: float = clampf(
+				angle_start + diff * direction,
+				minimum_angle,
+				deg_to_rad(open_angle)
+			)
+
+			_set_angle(new_angle)
+
+	body_shape.disabled = absf(angle) > deg_to_rad(5.0)
 
 # Cia tiesiog desktop test script
 

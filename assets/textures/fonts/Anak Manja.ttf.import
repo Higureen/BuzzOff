@@ -3,12 +3,12 @@
 importer="font_data_dynamic"
 type="FontFile"
 uid="uid://cjeh3il56t1a1"
-path="res://.godot/imported/Anak Manja.ttf-d1ed9c3d8aebe47cc5e648b6ab56dc35.fontdata"
+path="res://.godot/imported/Anak Manja.ttf-b933a2eb87fe27c6d043db14e0009eda.fontdata"
 
 [deps]
 
-source_file="res://assets/Anak Manja.ttf"
-dest_files=["res://.godot/imported/Anak Manja.ttf-d1ed9c3d8aebe47cc5e648b6ab56dc35.fontdata"]
+source_file="res://assets/textures/fonts/Anak Manja.ttf"
+dest_files=["res://.godot/imported/Anak Manja.ttf-b933a2eb87fe27c6d043db14e0009eda.fontdata"]
 
 [params]
 

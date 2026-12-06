@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bn0sqp0dfdogk"
-path="res://.godot/imported/mustukas.png-35bc4d144a96222aa746f7297d3ff55d.ctex"
+uid="uid://ddet1y8prhoqs"
+path="res://.godot/imported/lempa.webp-db8f86dccdef3b75e7487bef1f1a55e0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/mustukas.png"
-dest_files=["res://.godot/imported/mustukas.png-35bc4d144a96222aa746f7297d3ff55d.ctex"]
+source_file="res://assets/textures/tool images/lempa.webp"
+dest_files=["res://.godot/imported/lempa.webp-db8f86dccdef3b75e7487bef1f1a55e0.ctex"]
 
 [params]
 

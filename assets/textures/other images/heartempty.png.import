@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ddet1y8prhoqs"
-path="res://.godot/imported/lempa.webp-5b553c7bd986296252c72a5206de482b.ctex"
+uid="uid://c470e1ok5koqr"
+path="res://.godot/imported/heartempty.png-c17b9e41cdba7133ad5ddf7b46ff1a1c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/lempa.webp"
-dest_files=["res://.godot/imported/lempa.webp-5b553c7bd986296252c72a5206de482b.ctex"]
+source_file="res://assets/textures/other images/heartempty.png"
+dest_files=["res://.godot/imported/heartempty.png-c17b9e41cdba7133ad5ddf7b46ff1a1c.ctex"]
 
 [params]
 

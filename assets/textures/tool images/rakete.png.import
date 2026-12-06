@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c470e1ok5koqr"
-path="res://.godot/imported/heartempty.png-da71845d4977c32b8d3df5a2879d06eb.ctex"
+uid="uid://d1p5tkafsqaaa"
+path="res://.godot/imported/rakete.png-44f67f587000ef686be943b6ae785938.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/heartempty.png"
-dest_files=["res://.godot/imported/heartempty.png-da71845d4977c32b8d3df5a2879d06eb.ctex"]
+source_file="res://assets/textures/tool images/rakete.png"
+dest_files=["res://.godot/imported/rakete.png-44f67f587000ef686be943b6ae785938.ctex"]
 
 [params]
 

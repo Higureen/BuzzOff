@@ -12,10 +12,21 @@
 [ext_resource type="Script" uid="uid://1tsyeqqtooru" path="res://scripts/tools/equipment_manager.gd" id="11_ya4ey"]
 [ext_resource type="PackedScene" uid="uid://fqqoq6ekuxfr" path="res://scenes/pause_menu.tscn" id="12_eb6dy"]
 
+[sub_resource type="BoxMesh" id="BoxMesh_ya4ey"]
+size = Vector3(0.2, 1.7, 0.2)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_ya4ey"]
+radius = 0.3
+
 [node name="Main" type="Node3D" unique_id=1544125726]
 script = ExtResource("1_trceg")
 
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=817014573]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.094075, 0.63315344)
+mesh = SubResource("BoxMesh_ya4ey")
+
 [node name="XROrigin3D" type="XROrigin3D" parent="." unique_id=92581575]
+world_scale = 1.5
 
 [node name="XRCamera3D" type="XRCamera3D" parent="XROrigin3D" unique_id=288085154]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
@@ -31,6 +42,14 @@ font_size = 36
 tracker = &"left_hand"
 pose = &"grip"
 
+[node name="DoorHandArea" type="Area3D" parent="XROrigin3D/LeftHand" unique_id=1944322517 groups=["hand"]]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="XROrigin3D/LeftHand/DoorHandArea" unique_id=1016175995]
+shape = SubResource("SphereShape3D_ya4ey")
+
 [node name="LeftHand" parent="XROrigin3D/LeftHand" unique_id=1219273224 instance=ExtResource("1_jyhfs")]
 
 [node name="MovementDirect" parent="XROrigin3D/LeftHand" unique_id=1529716149 instance=ExtResource("2_choun")]
@@ -43,6 +62,14 @@ script = ExtResource("3_choun")
 [node name="RightHand" type="XRController3D" parent="XROrigin3D" unique_id=1085244825]
 tracker = &"right_hand"
 pose = &"grip"
+
+[node name="DoorHandArea" type="Area3D" parent="XROrigin3D/RightHand" unique_id=1574382158 groups=["hand"]]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="XROrigin3D/RightHand/DoorHandArea" unique_id=937782267]
+shape = SubResource("SphereShape3D_ya4ey")
 
 [node name="RightHand" parent="XROrigin3D/RightHand" unique_id=693526663 instance=ExtResource("2_tbgi4")]
 

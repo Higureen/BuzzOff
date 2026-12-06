@@ -78,7 +78,16 @@ func spawn_wave(count: int, wave: int) -> int:
 
 
 func _process(delta: float) -> void:
-	if _restarting or not GameManager.run_active or GameManager.mosquitoes_left > 0:
+	if _restarting or not GameManager.run_active:
+		return
+
+	# Pirmas kambarys baigtas:
+	# penkios bangos tikrai nukautos, nauju nebekuriame.
+	if GameManager.waves_survived >= 5:
+		_wave_wait = -1.0
+		return
+
+	if GameManager.mosquitoes_left > 0:
 		return
 
 	if _wave_wait < 0.0:
@@ -88,15 +97,18 @@ func _process(delta: float) -> void:
 
 	if _wave_wait <= 0.0:
 		_wave_wait = -1.0
+
 		var next_wave: int = GameManager.wave_number + 1
-		var count := mini(max_per_wave, min_per_wave + next_wave - 1)
+		var count := mini(
+			max_per_wave,
+			min_per_wave + next_wave - 1
+		)
 		var spawned := spawn_wave(count, next_wave)
 
 		if spawned > 0:
 			GameManager.add_wave(spawned)
 		else:
 			GameManager.run_active = false
-
 
 func _exit_tree() -> void:
 	GameManager.run_active = false

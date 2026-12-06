@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dck1l0nh872qm"
-path="res://.godot/imported/laikrastis.png-65c709d696a4e0cf9d6dbcf66b237f0a.ctex"
+uid="uid://b0gd0rll5xrv1"
+path="res://.godot/imported/money.png-ae229fceb1324e3520761a18cba1742a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/laikrastis.png"
-dest_files=["res://.godot/imported/laikrastis.png-65c709d696a4e0cf9d6dbcf66b237f0a.ctex"]
+source_file="res://assets/textures/other images/money.png"
+dest_files=["res://.godot/imported/money.png-ae229fceb1324e3520761a18cba1742a.ctex"]
 
 [params]
 

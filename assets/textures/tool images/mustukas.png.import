@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dn5lyfxn3vhdr"
-path="res://.godot/imported/uodas.png-462be902b692de6feb59f31e75c6f4de.ctex"
+uid="uid://bn0sqp0dfdogk"
+path="res://.godot/imported/mustukas.png-e054ba54c1fd27e0d5bd1679d138964f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/uodas.png"
-dest_files=["res://.godot/imported/uodas.png-462be902b692de6feb59f31e75c6f4de.ctex"]
+source_file="res://assets/textures/tool images/mustukas.png"
+dest_files=["res://.godot/imported/mustukas.png-e054ba54c1fd27e0d5bd1679d138964f.ctex"]
 
 [params]
 

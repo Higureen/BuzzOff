@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://fqqoq6ekuxfr"]
 
 [ext_resource type="Script" uid="uid://cpwjo7dd265pk" path="res://scripts/pause_menu.gd" id="1_myx47"]
-[ext_resource type="Texture2D" uid="uid://dn5lyfxn3vhdr" path="res://assets/uodas.png" id="2_5d2l8"]
-[ext_resource type="FontFile" uid="uid://cjeh3il56t1a1" path="res://assets/Anak Manja.ttf" id="2_kukqi"]
-[ext_resource type="Texture2D" uid="uid://c7tpywnx311qd" path="res://assets/pliurze.png" id="3_7l7mv"]
+[ext_resource type="Texture2D" uid="uid://dn5lyfxn3vhdr" path="res://assets/textures/other images/uodas.png" id="2_5d2l8"]
+[ext_resource type="FontFile" uid="uid://cjeh3il56t1a1" path="res://assets/textures/fonts/Anak Manja.ttf" id="2_kukqi"]
+[ext_resource type="Texture2D" uid="uid://c7tpywnx311qd" path="res://assets/textures/other images/pliurze.png" id="3_7l7mv"]
 [ext_resource type="PackedScene" uid="uid://cs5jc4philacy" path="res://scenes/audio_settings_popup.tscn" id="5_7l7mv"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ekxnf"]

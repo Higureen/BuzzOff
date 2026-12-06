@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cs5jc4philacy"]
 
-[ext_resource type="FontFile" uid="uid://cjeh3il56t1a1" path="res://assets/Anak Manja.ttf" id="1_2xy3l"]
+[ext_resource type="FontFile" uid="uid://cjeh3il56t1a1" path="res://assets/textures/fonts/Anak Manja.ttf" id="1_2xy3l"]
 [ext_resource type="Script" uid="uid://cda1yi3i7rd0q" path="res://scripts/audio_settings_popup.gd" id="1_qd4by"]
 [ext_resource type="Script" uid="uid://dv7uyx3ngktif" path="res://scripts/volume_button.gd" id="3_5cyi7"]
 

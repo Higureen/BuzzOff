@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://vgg3aisx0vyf"]
 
 [ext_resource type="Script" uid="uid://drpexg8s3wibd" path="res://scripts/game_over.gd" id="1_xeevv"]
-[ext_resource type="Texture2D" uid="uid://c7tpywnx311qd" path="res://assets/pliurze.png" id="2_racf3"]
-[ext_resource type="Texture2D" uid="uid://dn5lyfxn3vhdr" path="res://assets/uodas.png" id="3_7m3ot"]
-[ext_resource type="FontFile" uid="uid://cjeh3il56t1a1" path="res://assets/Anak Manja.ttf" id="4_v3hpu"]
+[ext_resource type="Texture2D" uid="uid://c7tpywnx311qd" path="res://assets/textures/other images/pliurze.png" id="2_racf3"]
+[ext_resource type="Texture2D" uid="uid://dn5lyfxn3vhdr" path="res://assets/textures/other images/uodas.png" id="3_7m3ot"]
+[ext_resource type="FontFile" uid="uid://cjeh3il56t1a1" path="res://assets/textures/fonts/Anak Manja.ttf" id="4_v3hpu"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_irg28"]
 bg_color = Color(0.20054191, 0.21976286, 0.47497916, 1)

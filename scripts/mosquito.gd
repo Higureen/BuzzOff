@@ -14,7 +14,7 @@ var _next_attack: float = 0.0
 var habitat: Node
 var is_dead: bool = false
 var state: State = State.APPROACH
-
+var hp: int = 1
 var _time: float = 0.0
 var _phase: float = 0.0
 var _timer: float = 4.0
@@ -58,20 +58,26 @@ func _ready() -> void:
 func take_damage(weapon: String = "") -> void:
 	if is_dead or not GameManager.run_active:
 		return
+	hp -= GameManager.WEAPON_DAMAGE.get(weapon, 1)
+	if hp > 0:
+		flinch()
+		return
 
 	is_dead = true
 	_release_perch()
 	buzz.stop()
-	
-	_release_perch()
-	_avoid_timer = 0.0
-	state = State.FLEE
-	_timer = 1.0
-	
 	GameManager.play_kill_sound(weapon, global_position)
 	GameManager.mosquito_killed(reward)
 	queue_free()
 
+func flinch() -> void:
+	if is_dead:
+		return
+
+	_release_perch()
+	_avoid_timer = 0.0
+	state = State.FLEE
+	_timer = 1.0
 
 func _physics_process(delta: float) -> void:
 	if is_dead or habitat == null or not GameManager.run_active:

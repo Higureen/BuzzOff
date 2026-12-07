@@ -31,7 +31,7 @@ func update_board() -> void:
 #
 	#if is_instance_valid(equipment_manager):
 		#hands = equipment_manager.equipped_ids
-		
+			
 	time_label.text = "Laikas: " + str(GameManager.format_time(int(GameManager.elapsed_time)))
 	mosquito_label.text = "Uodai liko: " + str(GameManager.mosquitoes_left)
 	money_label.text = "Pinigai: " + str(GameManager.money)

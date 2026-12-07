@@ -12,6 +12,12 @@ const DEFAULT_UNLOCKED: Array[String] = ["ball", "flashlight", "newspaper"]
 const WAVES_PER_ROOM: int = 5
 const TOTAL_ROOMS: int = 3
 
+const WEAPON_DAMAGE := {
+	"newspaper": 1,
+	"mustukas": 2,
+	"bat": 3,
+}
+
 const KILL_SOUNDS := {
 	"newspaper": {"path": "res://assets/audio/laikrascio.mp3", "volume": 0.0},
 	"mustukas": {"path": "res://assets/audio/mustukas.wav", "volume": 2.0},

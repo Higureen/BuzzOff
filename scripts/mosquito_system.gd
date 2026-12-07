@@ -4,7 +4,7 @@ const MOSQUITO_SCENE: PackedScene = preload("res://scenes/mosquito.tscn")
 const FLY_SCENE: PackedScene = preload("res://scenes/fly.tscn")
 
 @export_range(1, 20) var mosquito_count: int = 5
-@export_range(0.0, 1.0) var fly_chance: float = 0.2  # ~1 in 50 mosquitoes
+@export_range(0.0, 1.0) var fly_chance: float = 0.02  # ~1 in 50 mosquitoes
 @export var wave_delay: float = 5.0
 @export var min_per_wave: int = 5
 @export var max_per_wave: int = 30
@@ -66,6 +66,7 @@ func spawn_wave(count: int, wave: int) -> int:
 
 		var enemy: Area3D = MOSQUITO_SCENE.instantiate()
 		enemy.habitat = self
+		enemy.hp = GameManager.room_number
 
 		if index < fast_count:
 			enemy.is_fast = true

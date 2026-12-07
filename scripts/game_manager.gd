@@ -48,20 +48,62 @@ var _bite_cooldown_left: float = 0.0
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_PAUSABLE
+	_load_data()
 
+
+func _load_data() -> void:
 	var save := ConfigFile.new()
 	if save.load(SCORE_PATH) != OK:
 		return
 
 	high_score = int(save.get_value("scores", "best", 0))
 	var history: Variant = save.get_value("scores", "history", [])
-
 	if history is Array:
 		for row in history:
 			if row is Dictionary and score_history.size() < HISTORY_LIMIT:
 				score_history.append(row)
 
+	money = int(save.get_value("player", "money", money))
+	selected_item = str(save.get_value("player", "selected", selected_item))
+	var items: Variant = save.get_value("player", "unlocked", [])
+	if items is Array:
+		for id in items:
+			if id is String and id not in unlocked_items:
+				unlocked_items.append(id)
 
+
+func _save_data() -> void:
+	var save := ConfigFile.new()
+	save.set_value("scores", "best", high_score)
+	save.set_value("scores", "history", score_history)
+	save.set_value("player", "money", money)
+	save.set_value("player", "selected", selected_item)
+	save.set_value("player", "unlocked", unlocked_items)
+
+	if save.save(SCORE_PATH) != OK:
+		push_warning("Nepavyko išsaugoti BuzzOff rezultatų.")
+
+
+func _save_result() -> void:
+	high_score = maxi(high_score, killed_count)
+
+	score_history.push_front({
+		"kills": killed_count,
+		"seconds": int(elapsed_time),
+		"wave": wave_number,
+		"won": has_won,
+	})
+
+	if score_history.size() > HISTORY_LIMIT:
+		score_history.pop_back()
+
+	_save_data()
+
+func save_and_exit_run() -> void:
+	if run_active:
+		run_active = false
+		_save_data()
+		
 func _physics_process(delta: float) -> void:
 	if not run_active:
 		return
@@ -87,9 +129,6 @@ func start_round(count: int) -> void:
 	_bite_cooldown_left = 0.0
 	run_active = count > 0
 	killed_count = 0
-	money = 1000
-	unlocked_items = DEFAULT_UNLOCKED.duplicate()
-	selected_item = "newspaper"
 	current_weapon = ""
 	game_data_changed.emit()
 
@@ -121,6 +160,13 @@ func mosquito_killed(reward: int = 1) -> void:
 
 	game_data_changed.emit()
 
+func select_item(id: String) -> void:
+	if not is_unlocked(id):
+		return
+	selected_item = id
+	_save_data()
+	game_data_changed.emit()
+
 func fly_killed(health_reward: int = 1, coin_reward: int = 5) -> void:
 	if not run_active:
 		return
@@ -149,27 +195,6 @@ func try_bite_player() -> bool:
 		run_ended.emit()
 
 	return true
-
-
-func _save_result() -> void:
-	high_score = maxi(high_score, killed_count)
-
-	score_history.push_front({
-		"kills": killed_count,
-		"seconds": int(elapsed_time),
-		"wave": wave_number,
-		"won": has_won,
-	})
-
-	if score_history.size() > HISTORY_LIMIT:
-		score_history.pop_back()
-
-	var save := ConfigFile.new()
-	save.set_value("scores", "best", high_score)
-	save.set_value("scores", "history", score_history)
-
-	if save.save(SCORE_PATH) != OK:
-		push_warning("Nepavyko išsaugoti BuzzOff rezultatų.")
 
 
 func format_time(seconds: int) -> String:

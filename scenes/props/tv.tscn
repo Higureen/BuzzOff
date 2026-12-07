@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://cxclx8bv7h30j"]
+
+[ext_resource type="PackedScene" uid="uid://dnrepqorlwl6i" path="res://assets/models/furniture/Flat Screen TV by Alex Safayan - cQ6pt8VHR7G.glb" id="1_nv8l5"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1bc3c"]
+size = Vector3(4.0075684, 2.3376465, 0.47143555)
+
+[node name="Flat Screen TV by Alex Safayan - cQ6pt8VHR7G" unique_id=1093297013 instance=ExtResource("1_nv8l5")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." index="14" unique_id=1894476695]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" index="0" unique_id=609436745]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.39587402, 0.40490723, 0.016479492)
+shape = SubResource("BoxShape3D_1bc3c")

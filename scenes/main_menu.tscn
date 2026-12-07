@@ -27,6 +27,24 @@ corner_radius_bottom_left = 8
 shadow_size = 5
 shadow_offset = Vector2(0, 3.41)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8ln24"]
+bg_color = Color(0.14692661, 0.14190224, 0.39026597, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_size = 5
+shadow_offset = Vector2(0, 3.41)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rtw2f"]
+bg_color = Color(0.10798835, 0.13825783, 0.33421162, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_size = 5
+shadow_offset = Vector2(0, 3.41)
+
 [node name="MainMenu" type="Control" unique_id=144022820]
 layout_mode = 3
 anchors_preset = 15
@@ -140,9 +158,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -223.5
-offset_top = -66.5
+offset_top = -61.865356
 offset_right = 223.5
-offset_bottom = 66.5
+offset_bottom = 184.13464
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 17
@@ -157,6 +175,19 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_bqqt6")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_bqqt6")
 theme_override_styles/hover = SubResource("StyleBoxFlat_l6cm7")
 text = "Start
+"
+
+[node name="Button3" type="Button" parent="VBoxContainer" unique_id=1531843277]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/h_separation = 26
+theme_override_fonts/font = ExtResource("1_l6cm7")
+theme_override_font_sizes/font_size = 31
+theme_override_styles/normal = SubResource("StyleBoxFlat_8ln24")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_8ln24")
+theme_override_styles/hover = SubResource("StyleBoxFlat_rtw2f")
+text = "Shop
+
 "
 
 [node name="Settings" type="Button" parent="VBoxContainer" unique_id=1610301501]
@@ -181,7 +212,6 @@ text = "Quit
 "
 
 [node name="StartVR" type="Button" parent="VBoxContainer" unique_id=1040278034]
-visible = false
 layout_mode = 2
 theme_override_fonts/font = ExtResource("1_l6cm7")
 theme_override_font_sizes/font_size = 31
@@ -211,6 +241,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="AudioSettingsPopup" parent="." unique_id=1375662116 instance=ExtResource("5_8ln24")]
+visible = false
 layout_mode = 1
 offset_left = 7.0
 offset_top = 2.004415
@@ -218,6 +249,7 @@ offset_right = 14.0
 offset_bottom = 2.4326782
 
 [connection signal="pressed" from="VBoxContainer/Button" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="VBoxContainer/Button3" to="." method="_on_shop_pressed"]
 [connection signal="pressed" from="VBoxContainer/Settings" to="." method="_on_settings_pressed"]
 [connection signal="pressed" from="VBoxContainer/Button2" to="." method="_on_exit_pressed"]
 [connection signal="pressed" from="VBoxContainer/StartVR" to="." method="_on_start_vr_pressed"]

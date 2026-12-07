@@ -88,9 +88,9 @@ func refresh() -> void:
 		elif not GameManager.is_unlocked(id):
 			button.text = "Buy %d$" % info["price"]
 			button.disabled = GameManager.money < info["price"]
-		elif equipment_manager and id in equipment_manager.equipped_ids:
+		elif id == GameManager.selected_item:
 			button.text = "Equipped"
-			button.disabled = false
+			button.disabled = true
 		else:
 			button.text = "Equip"
 			button.disabled = false
@@ -98,10 +98,10 @@ func refresh() -> void:
 
 func _on_button_pressed(id: String) -> void:
 	if not GameManager.is_unlocked(id):
-		GameManager.buy_item(id)
-	elif equipment_manager and not id in equipment_manager.equipped_ids:
-		GameManager.selected_item = id
-		equipment_manager.equip_only(id)
+		if GameManager.buy_item(id):
+			GameManager.select_item(id)   # buying equips it
+	else:
+		GameManager.select_item(id)
 
 
 func _highlight() -> void:

@@ -43,8 +43,8 @@ func _ready():
 
 	sound_player = AudioStreamPlayer3D.new()
 	sound_player.volume_db = -8.0
-	sound_player.unit_size = 1.0
-	sound_player.max_distance = 12.0
+	sound_player.unit_size = 6.0
+	sound_player.max_distance = 40.0
 	add_child(sound_player)
 	sound_player.global_position = knob_shape.global_position
 

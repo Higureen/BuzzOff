@@ -1,6 +1,7 @@
 extends Node3D
 
 @export var main_menu_only: bool = false
+@export var vr_world_scale: float = 1.5
 
 const GAME_OVER_SCENE := preload("res://scenes/game_over.tscn")
 
@@ -20,10 +21,13 @@ func _ready() -> void:
 	for child in get_children():
 		child.process_mode = Node.PROCESS_MODE_PAUSABLE
 
-	var origin: XROrigin3D = get_node_or_null("XROrigin3D")
+	var origin := get_node_or_null("XROrigin3D") as XROrigin3D
 	vr_mode = origin != null
 
 	if vr_mode:
+		origin.world_scale = vr_world_scale
+		_restore_vr_scale.call_deferred()
+
 		var camera: XRCamera3D = origin.get_node("XRCamera3D")
 		camera.process_mode = Node.PROCESS_MODE_ALWAYS
 
@@ -63,6 +67,13 @@ func _ready() -> void:
 
 	pause_ui.resume_requested.connect(_resume)
 	GameManager.run_ended.connect(_show_game_over, CONNECT_DEFERRED)
+
+
+func _restore_vr_scale() -> void:
+	var origin := get_node_or_null("XROrigin3D") as XROrigin3D
+
+	if origin != null:
+		origin.world_scale = vr_world_scale
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
@@ -140,6 +151,7 @@ func _show_game_over() -> void:
 
 	if vr_mode:
 		var equipment: Node = get_node_or_null("EquipmentManager")
+
 		if equipment:
 			equipment.close_menu()
 

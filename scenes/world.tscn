@@ -49,7 +49,7 @@
 [sub_resource type="Environment" id="Environment_rwgxs"]
 ambient_light_source = 2
 ambient_light_color = Color(0.14267877, 0.19829574, 0.35029083, 1)
-ambient_light_energy = 0.2
+ambient_light_energy = 0.25
 reflected_light_source = 1
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qfnet"]
@@ -470,7 +470,7 @@ transform = Transform3D(0.2859589, 0, 0, 0, 0.8231512, 0, 0, 0, 1, 0, 0.71945894
 light_color = Color(0.16332597, 0.23054624, 0.25438124, 1)
 light_specular = 0.15
 shadow_enabled = true
-spot_range = 7.0
+spot_range = 6.77
 spot_angle = 55.0
 
 [node name="Curtains by Poly by Google - 9bI1TGwmvzD" parent="." unique_id=1881426117 instance=ExtResource("13_o8fc1")]
@@ -523,9 +523,8 @@ shape = SubResource("BoxShape3D_2lf6f")
 
 [node name="MosquitoSystem" type="Node3D" parent="." unique_id=1009413021]
 script = ExtResource("17_lakw3")
-mosquito_count = 1
-min_per_wave = 1
-max_per_wave = 1
+fly_chance = 0.1
+max_per_wave = 20
 
 [node name="SpawnPoints" type="Node3D" parent="MosquitoSystem" unique_id=1872844118]
 
@@ -750,12 +749,12 @@ transform = Transform3D(-4, 0, -6.039832e-07, 0, 4, 0, 6.039832e-07, 0, -4, 4.15
 [node name="cabinet2" parent="." unique_id=865659099 instance=ExtResource("20_kpybi")]
 transform = Transform3D(-4, 0, -6.039832e-07, 0, 4, 0, 6.039832e-07, 0, -4, 11.015963, 0, -25.285322)
 
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1467971458]
+transform = Transform3D(-6.403323, 0, -2.5804556e-07, 0, 3.3186765, 0, 9.668748e-07, 0, -1.7089586, 11.049602, 0, -26.007168)
+shape = SubResource("BoxShape3D_d46x8")
+
 [node name="cabinet3" parent="." unique_id=206148718 instance=ExtResource("20_kpybi")]
 transform = Transform3D(-4, 0, -6.039832e-07, 0, 4, 0, 6.039832e-07, 0, -4, 7.5833926, 0, -25.285322)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="cabinet3" unique_id=1467971458]
-transform = Transform3D(1.6008308, 0, -7.1054274e-15, 0, 0.8296691, 0, 2.842171e-14, 0, 0.42723966, -0.86655223, 0, 0.1804614)
-shape = SubResource("BoxShape3D_d46x8")
 
 [node name="Wall painting by jeremy - 0CiZ4f1cZaF" parent="." unique_id=1970864487 instance=ExtResource("23_x2olw")]
 transform = Transform3D(-6.5567085e-09, 0, -0.15, 0, 0.15, 0, 0.15, 0, -6.5567085e-09, -1.6332631, 2.337236, -11.1429205)
@@ -848,7 +847,7 @@ transform = Transform3D(0.2859589, 0, 0, 0, 0.8231512, 0, 0, 0, 1, 0, 0.71945894
 light_color = Color(0.16332597, 0.23054624, 0.25438124, 1)
 light_specular = 0.15
 shadow_enabled = true
-spot_range = 7.0
+spot_range = 5.924
 spot_angle = 55.0
 
 [node name="Curtains by Poly by Google - 9bI1TGwmvzD2" parent="." unique_id=1035625103 instance=ExtResource("13_o8fc1")]
@@ -877,10 +876,11 @@ script = ExtResource("36_x2olw")
 mosquito_system = NodePath("../MosquitoSystem")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="RoomEntry2" unique_id=233012825]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.0052457)
 shape = SubResource("BoxShape3D_l8ah6")
 
 [node name="RoomEntry3" type="Area3D" parent="." unique_id=912832266 node_paths=PackedStringArray("mosquito_system")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.534995, 2.3090253, -13.1290655)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.534995, 2.3090253, -12.571282)
 script = ExtResource("36_x2olw")
 room_number = 3
 mosquito_system = NodePath("../MosquitoSystem")
@@ -934,5 +934,4 @@ shape = SubResource("BoxShape3D_18clu")
 [node name="Pair of shoes by Poly by Google - 3MskwjG-x4L" parent="." unique_id=2018272411 instance=ExtResource("41_rga7q")]
 transform = Transform3D(0.33, 0, 0, 0, 0.33, 0, 0, 0, 0.33, 11.513035, 0.17339426, -6.63841)
 
-[editable path="cabinet3"]
 [editable path="Christmas Decorations by Jakers_H - bUypzCDIYHe"]

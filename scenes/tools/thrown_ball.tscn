@@ -1,14 +1,11 @@
 [gd_scene format=3 uid="uid://ceit4qodqslfy"]
 
 [ext_resource type="Script" uid="uid://q7ned6gp2ohn" path="res://scripts/tools/thrown_ball.gd" id="1_qg2va"]
+[ext_resource type="PackedScene" uid="uid://dkf5vh4r04riw" path="res://assets/models/tools/ball.glb" id="2_67yra"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_6du1m"]
 friction = 0.6
 bounce = 0.5
-
-[sub_resource type="SphereMesh" id="SphereMesh_qg2va"]
-radius = 0.05
-height = 0.1
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_67yra"]
 radius = 0.05
@@ -21,8 +18,7 @@ physics_material_override = SubResource("PhysicsMaterial_6du1m")
 continuous_cd = true
 script = ExtResource("1_qg2va")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=751773332]
-mesh = SubResource("SphereMesh_qg2va")
+[node name="MeshInstance3D" parent="." unique_id=1834051973 instance=ExtResource("2_67yra")]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1285023784]
 shape = SubResource("SphereShape3D_67yra")

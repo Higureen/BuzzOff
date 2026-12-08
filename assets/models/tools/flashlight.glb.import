@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://c2fd2gewa2b5"
-path="res://.godot/imported/rakete2.glb-519bcf7ae792280a6b9178ef7c8e7f25.scn"
+uid="uid://36luyicmgrw6"
+path="res://.godot/imported/flashlight.glb-af21da3b3e9945c7da4ae6dbd9b3f8be.scn"
 
 [deps]
 
-source_file="res://assets/models/tools/rakete2.glb"
-dest_files=["res://.godot/imported/rakete2.glb-519bcf7ae792280a6b9178ef7c8e7f25.scn"]
+source_file="res://assets/models/tools/flashlight.glb"
+dest_files=["res://.godot/imported/flashlight.glb-af21da3b3e9945c7da4ae6dbd9b3f8be.scn"]
 
 [params]
 

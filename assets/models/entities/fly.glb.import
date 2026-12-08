@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://lj1gani5yu0d"
-path="res://.godot/imported/mustukas.glb-5631982d9993c30b84d7fe779a4f5d84.scn"
+uid="uid://t5j3segjikx4"
+path="res://.godot/imported/fly.glb-ea615a0bc2e04b671db05ed79a692c69.scn"
 
 [deps]
 
-source_file="res://assets/models/tools/mustukas.glb"
-dest_files=["res://.godot/imported/mustukas.glb-5631982d9993c30b84d7fe779a4f5d84.scn"]
+source_file="res://assets/models/entities/fly.glb"
+dest_files=["res://.godot/imported/fly.glb-ea615a0bc2e04b671db05ed79a692c69.scn"]
 
 [params]
 

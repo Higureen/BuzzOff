@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://brufoi2lrnctu"
-path="res://.godot/imported/rakete1.glb-40fbbf67b6cd15ea7b54cd9bd8d746a3.scn"
+uid="uid://27t0lqhjjnha"
+path="res://.godot/imported/mustukas.glb-ec5f3c19a6b7ea82793ed22775e0859f.scn"
 
 [deps]
 
-source_file="res://assets/models/tools/rakete1.glb"
-dest_files=["res://.godot/imported/rakete1.glb-40fbbf67b6cd15ea7b54cd9bd8d746a3.scn"]
+source_file="res://scenes/mustukas.glb"
+dest_files=["res://.godot/imported/mustukas.glb-ec5f3c19a6b7ea82793ed22775e0859f.scn"]
 
 [params]
 

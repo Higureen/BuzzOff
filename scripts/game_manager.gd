@@ -55,6 +55,7 @@ var _bite_cooldown_left: float = 0.0
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_PAUSABLE
 	_load_data()
+	#money = 10000 # Laikinai testavimui
 
 
 func _load_data() -> void:

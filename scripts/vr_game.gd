@@ -15,6 +15,9 @@ var saved_mouse_mode: Input.MouseMode = Input.MOUSE_MODE_VISIBLE
 
 
 func _ready() -> void:
+	var xr_origin := get_node_or_null("XROrigin3D") as XROrigin3D
+	if xr_origin != null:
+		xr_origin.world_scale = 1.5
 	process_mode = Node.PROCESS_MODE_ALWAYS
 
 	for child in get_children():

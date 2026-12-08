@@ -36,7 +36,7 @@
 [ext_resource type="PackedScene" uid="uid://f1vvuo65jch6" path="res://scenes/props/main_door.tscn" id="33_8u370"]
 [ext_resource type="PackedScene" uid="uid://cxclx8bv7h30j" path="res://scenes/props/tv.tscn" id="33_817gm"]
 [ext_resource type="PackedScene" uid="uid://dn36hk0piepk" path="res://assets/models/furniture/Coat Rack by Kenney - E49wno0xUd.glb" id="34_rga7q"]
-[ext_resource type="Script" path="res://scripts/room_entry.gd" id="36_x2olw"]
+[ext_resource type="Script" uid="uid://pr8ghvmol5qq" path="res://scripts/room_entry.gd" id="36_x2olw"]
 
 [sub_resource type="Environment" id="Environment_rwgxs"]
 ambient_light_source = 2

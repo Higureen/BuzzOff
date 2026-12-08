@@ -7,7 +7,9 @@ extends Node3D
 @export var required_waves := 0      # 0 = door is never locked
 @export var desktop_test := true     # press T to toggle (testing only)
 @export var locked_sound: AudioStream
+@export var unlock_sound: AudioStream
 
+var _locked_attempts: Dictionary = {}
 @onready var body_shape: CollisionShape3D = $DoorBody/CollisionShape3D
 @onready var label: Label3D = $StatusLabel
 @export var grab_distance: float = 0.25
@@ -40,8 +42,11 @@ func _ready():
 	$Knob.area_exited.connect(_on_exit)
 
 	sound_player = AudioStreamPlayer3D.new()
-	sound_player.stream = locked_sound
+	sound_player.volume_db = -8.0
+	sound_player.unit_size = 1.0
+	sound_player.max_distance = 12.0
 	add_child(sound_player)
+	sound_player.global_position = knob_shape.global_position
 
 	GameManager.waves_changed.connect(_update_lock)
 	_update_lock()
@@ -52,15 +57,25 @@ func _set_angle(a: float):
 	rotation.y = closed_y + angle
 
 
-func _update_lock():
-	var should_lock = GameManager.waves_survived < required_waves
-	if should_lock and not locked and abs(angle) > 0.01:
-		# re-lock (e.g. new run): swing shut
+func _update_lock() -> void:
+	var was_locked: bool = locked
+	var should_lock: bool = (
+		GameManager.waves_survived < required_waves
+	)
+
+	if should_lock and not locked and absf(angle) > 0.01:
 		if tween:
 			tween.kill()
+
 		tween = create_tween()
 		tween.tween_method(_set_angle, angle, 0.0, 0.4)
+
 	locked = should_lock
+
+	if was_locked and not locked:
+		_play_door_sound(unlock_sound)
+		sound_player.volume_db = 0.0
+
 	_update_label()
 
 
@@ -71,15 +86,19 @@ func _update_label():
 			mini(GameManager.waves_survived, required_waves), required_waves]
 
 
-func _locked_feedback(controller: XRController3D = null):
+func _locked_feedback(
+	controller: XRController3D = null
+) -> void:
 	if haptic_cooldown > 0.0:
 		return
-	haptic_cooldown = 0.6
-	if sound_player.stream:
-		sound_player.play()
-	if controller:
-		controller.trigger_haptic_pulse("haptic", 0.0, 0.6, 0.15, 0.0)
 
+	haptic_cooldown = 0.6
+	_play_door_sound(locked_sound)
+
+	if controller:
+		controller.trigger_haptic_pulse(
+			"haptic", 0.0, 0.6, 0.15, 0.0
+		)
 
 func _on_enter(area):
 	if area.is_in_group("hand") and area.get_parent() is XRController3D:
@@ -98,7 +117,15 @@ func _hand_angle(h: XRController3D) -> float:
 
 func _process(delta: float) -> void:
 	haptic_cooldown = maxf(0.0, haptic_cooldown - delta)
+	for controller in [left_controller, right_controller]:
+		if not is_instance_valid(controller):
+			continue
 
+		if (
+			not controller.get_is_active()
+			or controller.get_float("grip") < 0.3
+		):
+			_locked_attempts.erase(controller.get_instance_id())
 	if hand == null:
 		for controller in [left_controller, right_controller]:
 			if not is_instance_valid(controller):
@@ -119,7 +146,11 @@ func _process(delta: float) -> void:
 				continue
 
 			if locked:
-				_locked_feedback(controller)
+				var controller_id: int = controller.get_instance_id()
+
+				if not _locked_attempts.has(controller_id):
+					_locked_attempts[controller_id] = true
+					_locked_feedback(controller)
 				continue
 
 			hand = controller
@@ -182,3 +213,13 @@ func _unhandled_input(event):
 			tween.kill()
 		tween = create_tween()
 		tween.tween_method(_set_angle, angle, target, 0.6)
+		
+func _play_door_sound(stream: AudioStream) -> void:
+	if stream == null:
+		return
+
+	sound_player.stop()
+	sound_player.stream = stream
+	sound_player.pitch_scale = randf_range(0.97, 1.03)
+	sound_player.play()
+	sound_player.volume_db = -8.0

@@ -2,6 +2,8 @@
 
 [ext_resource type="PackedScene" uid="uid://bk33jsj74igqa" path="res://assets/models/furniture/Door-ihXwSN12P1.glb" id="1_5e0ln"]
 [ext_resource type="Script" uid="uid://dfqgpp4aawkhb" path="res://scripts/door.gd" id="1_yepiq"]
+[ext_resource type="AudioStream" uid="uid://c7alsvuv48m4k" path="res://assets/audio/LockedDoorHandleJiggle.wav" id="2_lbmyp"]
+[ext_resource type="AudioStream" uid="uid://d1ajbls8ft0nf" path="res://assets/audio/UnlockDoor.wav" id="3_vinnd"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_yepiq"]
 size = Vector3(1.7648315, 4.1641846, 0.26174927)
@@ -12,6 +14,8 @@ radius = 0.07
 
 [node name="door" type="Node3D" unique_id=1697759745]
 script = ExtResource("1_yepiq")
+locked_sound = ExtResource("2_lbmyp")
+unlock_sound = ExtResource("3_vinnd")
 
 [node name="Root Scene" parent="." unique_id=1131377998 instance=ExtResource("1_5e0ln")]
 

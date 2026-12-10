@@ -82,6 +82,7 @@ func take_damage(weapon: String = "") -> void:
 		return
 	hp -= GameManager.WEAPON_DAMAGE.get(weapon, 1)
 	if hp > 0:
+		GameManager.play_hit_sound(weapon, global_position)
 		flinch()
 		return
 

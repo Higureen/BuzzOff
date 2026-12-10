@@ -4,6 +4,7 @@ signal game_data_changed
 signal run_ended
 signal waves_changed
 signal player_bitten
+signal player_healed
 
 const MAX_HEALTH: int = 5
 const BITE_COOLDOWN: float = 2.0
@@ -23,6 +24,11 @@ const KILL_SOUNDS := {
 	"newspaper": {"path": "res://assets/audio/laikrascio.mp3", "volume": 0.0},
 	"mustukas": {"path": "res://assets/audio/mustukas.wav", "volume": 2.0},
 	"bat": {"path": "res://assets/audio/nutrenkia.mp3", "volume": -30.0}
+}
+const HIT_SOUNDS := {
+	"newspaper": {"path": "res://assets/audio/trenkti.mp3", "volume": 0.0},
+	"mustukas": {"path": "res://assets/audio/trenkti.mp3", "volume": 0.0},
+	"bat": {"path": "res://assets/audio/trenkti.mp3", "volume": 0.0},
 }
 
 const ITEMS := {
@@ -179,8 +185,13 @@ func fly_killed(health_reward: int = 1, coin_reward: int = 5) -> void:
 	if not run_active:
 		return
 
+	var before := health
 	health = mini(health + health_reward, MAX_HEALTH)
 	money += coin_reward
+
+	if health > before:
+		player_healed.emit()
+
 	game_data_changed.emit()
 	
 	
@@ -253,7 +264,24 @@ func _play_bite_sound() -> void:
 	player.finished.connect(player.queue_free)
 	player.play()
 
+func play_hit_sound(weapon: String, pos: Vector3) -> void:
+	var has_hit_sound := HIT_SOUNDS.has(weapon)
+	var info: Dictionary = HIT_SOUNDS.get(weapon, KILL_SOUNDS.get(weapon, {}))
+	var path: String = info.get("path", "")
 
+	if path.is_empty() or not ResourceLoader.exists(path):
+		return
+
+	var player := AudioStreamPlayer3D.new()
+	player.stream = load(path)
+	player.volume_db = info.get("volume", 0.0) - (0.0 if has_hit_sound else 6.0)
+	player.pitch_scale = (
+		randf_range(0.95, 1.05) if has_hit_sound else randf_range(1.3, 1.5)
+	)
+	get_tree().current_scene.add_child(player)
+	player.global_position = pos
+	player.finished.connect(player.queue_free)
+	player.play()
 
 func change_weapon(new_weapon: String) -> void:
 	current_weapon = new_weapon

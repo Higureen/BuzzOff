@@ -1,10 +1,11 @@
 extends Area3D
 
 enum State { APPROACH, FLEE, LANDING, RESTING }
-
+@onready var anim: AnimationPlayer = find_child("AnimationPlayer", true, false)
 @export var approach_speed: float = 0.45
 @export var attack_speed: float = 1.3
-
+@export var turn_speed: float = 8.0
+@export var model_yaw_offset_deg: float = 0.0   # try 180 if it flies backwards
 @export var flee_speed: float = 1.8
 @export var reward: int = 1
 @export var attack_interval: float = 6.0
@@ -30,12 +31,18 @@ var _avoid_timer: float = 0.0
 var _flight_shape: SphereShape3D = SphereShape3D.new()
 
 @onready var buzz: AudioStreamPlayer3D = $Buzz
-@onready var wings: Node3D = $Wings
+#@onready var wings: Node3D = $Wings
 
 
 func _ready() -> void:
 	buzz.bus = &"Buzz"
 	add_to_group("mosquito")
+	if anim != null:
+		var clip := anim.get_animation_list()[0]   # or your clip's exact name, e.g. "Fly"
+		anim.get_animation(clip).loop_mode = Animation.LOOP_LINEAR
+		anim.play(clip)
+		anim.speed_scale = randf_range(0.9, 1.1) * (1.3 if is_fast else 1.0)
+		anim.seek(randf() * anim.current_animation_length)  # so they don't 
 
 	# Uodas nebemirsta vien paspaudus ant jo.
 	input_ray_pickable = false
@@ -47,7 +54,7 @@ func _ready() -> void:
 	var visual_size: float = 0.65 if is_fast else 0.80
 
 	$MeshInstance3D.scale *= visual_size
-	$Wings.scale *= visual_size
+	#$Wings.scale *= visual_size
 
 	if is_fast:
 		buzz.pitch_scale = randf_range(1.18, 1.30)
@@ -55,11 +62,27 @@ func _ready() -> void:
 		buzz.pitch_scale = randf_range(0.94, 1.06)
 	_next_attack = attack_interval * randf_range(0.7, 1.3)
 
+func _face_direction(movement: Vector3, delta: float) -> void:
+	if movement.length_squared() < 0.0000001:
+		return
+
+	var dir := movement.normalized()
+	if absf(dir.y) > 0.98:   # looking_at breaks when parallel to UP
+		return
+
+	var target := Basis.looking_at(dir, Vector3.UP) \
+		* Basis(Vector3.UP, deg_to_rad(model_yaw_offset_deg))
+
+	var t := 1.0 - exp(-turn_speed * delta)
+	var q := global_basis.get_rotation_quaternion().slerp(target.get_rotation_quaternion(), t)
+	global_basis = Basis(q)
+
 func take_damage(weapon: String = "") -> void:
 	if is_dead or not GameManager.run_active:
 		return
 	hp -= GameManager.WEAPON_DAMAGE.get(weapon, 1)
 	if hp > 0:
+		GameManager.play_hit_sound(weapon, global_position)
 		flinch()
 		return
 
@@ -111,7 +134,9 @@ func _physics_process(delta: float) -> void:
 
 	if state == State.RESTING:
 		buzz.stop()
-		wings.rotation.z = 0.0
+		#wings.rotation.z = 0.0
+		if anim != null:
+			anim.pause()
 
 		if _timer <= 0.0:
 			_release_perch()
@@ -122,9 +147,10 @@ func _physics_process(delta: float) -> void:
 	if not buzz.playing:
 		buzz.play()
 
-	wings.rotation.z = sin(
-		_time * 95.0 + _phase
-	) * 0.35
+	if anim != null and not anim.is_playing():
+		anim.play()
+
+	#wings.rotation.z = sin(_time * 95.0 + _phase) * 0.35
 
 	var camera: Camera3D = habitat.get_player_camera()
 
@@ -221,7 +247,9 @@ func _physics_process(delta: float) -> void:
 	if _avoid_timer > 0.0:
 		target = _avoid_target
 
+	var before := global_position
 	_move_toward(target, speed, delta)
+	_face_direction(global_position - before, delta)
 
 
 func _move_toward(

@@ -16,13 +16,19 @@
 [ext_resource type="PackedScene" uid="uid://2vo01tn24bvi" path="res://assets/models/furniture/Whiteboard by J-Toastie - ZJiCTnor3L.glb" id="15_xo05s"]
 [ext_resource type="PackedScene" uid="uid://dt2sf8260efao" path="res://assets/models/furniture/shelf by Jonathan Granskog - 3aAw-c_7gkO.glb" id="16_dss4m"]
 [ext_resource type="PackedScene" uid="uid://2wavrx8mcn82" path="res://assets/models/furniture/Orchid by Poly by Google - 7zdLrJpwJC6.glb" id="17_7t5mc"]
+[ext_resource type="PackedScene" uid="uid://bydd7u0qntt1s" path="res://scenes/props/Slippers by J-Toastie - 2wR1M99UwP.glb" id="17_8u370"]
+[ext_resource type="PackedScene" uid="uid://cav3v7vvaoc4v" path="res://scenes/props/Rug by Akimkhan - cORwtjCf95.glb" id="17_l8ah6"]
 [ext_resource type="Script" uid="uid://bw7o1qt6xydhi" path="res://scripts/mosquito_system.gd" id="17_lakw3"]
+[ext_resource type="PackedScene" uid="uid://dwg3hk1vkt23" path="res://scenes/props/Standing lamp by jeremy - 7AqWZQIaCQf.glb" id="17_rga7q"]
 [ext_resource type="PackedScene" uid="uid://nfwc152nnvf" path="res://scenes/props/kitchenchair.tscn" id="18_pm21f"]
 [ext_resource type="PackedScene" uid="uid://cc2pu70vq360o" path="res://scenes/props/table_by_hunter_paramore___7q_ay_g_zner_yt.tscn" id="19_2lf6f"]
 [ext_resource type="PackedScene" uid="uid://deo2mpxajwa6j" path="res://scenes/props/shoe_shelf.tscn" id="20_4kbfs"]
+[ext_resource type="PackedScene" uid="uid://cpkp841ngpv67" path="res://scenes/props/Light Ceiling by Quaternius - ToOLJDO5FI.glb" id="20_eo1xk"]
 [ext_resource type="PackedScene" uid="uid://b4n5adjoegdp1" path="res://assets/models/furniture/cabinet.glb" id="20_kpybi"]
+[ext_resource type="PackedScene" uid="uid://bie0bdii6toyv" path="res://scenes/props/Candle by CreativeTechLab - oOj5E0h2AK.glb" id="21_18clu"]
 [ext_resource type="PackedScene" uid="uid://761gjntuublp" path="res://scenes/props/fridge.tscn" id="21_ctatt"]
 [ext_resource type="PackedScene" uid="uid://demruvcaj57o5" path="res://assets/models/furniture/Wall Art 02 by Jarlan Perez - 8jLn8Mvk8v2.glb" id="21_f17e3"]
+[ext_resource type="PackedScene" uid="uid://bgf5lg7py80vu" path="res://scenes/props/Tall Candle by AlexCrean - kX8sjCOsdj.glb" id="22_4wdv8"]
 [ext_resource type="PackedScene" uid="uid://b1vxhgqv5d0l8" path="res://scenes/props/stove.tscn" id="22_xgqkh"]
 [ext_resource type="PackedScene" uid="uid://b66buxbb303io" path="res://scenes/props/cabinetup.tscn" id="23_munwf"]
 [ext_resource type="PackedScene" uid="uid://cf6k57qglya" path="res://assets/models/furniture/Wall painting by jeremy - 0CiZ4f1cZaF.glb" id="23_x2olw"]
@@ -37,11 +43,13 @@
 [ext_resource type="PackedScene" uid="uid://cxclx8bv7h30j" path="res://scenes/props/tv.tscn" id="33_817gm"]
 [ext_resource type="PackedScene" uid="uid://dn36hk0piepk" path="res://assets/models/furniture/Coat Rack by Kenney - E49wno0xUd.glb" id="34_rga7q"]
 [ext_resource type="Script" uid="uid://pr8ghvmol5qq" path="res://scripts/room_entry.gd" id="36_x2olw"]
+[ext_resource type="PackedScene" uid="uid://bptw6l81x7iwm" path="res://scenes/props/Christmas Decorations by Jakers_H - bUypzCDIYHe.glb" id="38_ggc52"]
+[ext_resource type="PackedScene" uid="uid://b01n56fhgmkys" path="res://scenes/props/Pair of shoes by Poly by Google - 3MskwjG-x4L.glb" id="41_rga7q"]
 
 [sub_resource type="Environment" id="Environment_rwgxs"]
 ambient_light_source = 2
 ambient_light_color = Color(0.14267877, 0.19829574, 0.35029083, 1)
-ambient_light_energy = 0.2
+ambient_light_energy = 0.25
 reflected_light_source = 1
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qfnet"]
@@ -214,11 +222,15 @@ size = Vector3(20, 0.2, 20)
 [sub_resource type="BoxShape3D" id="BoxShape3D_8u370"]
 size = Vector3(24.661352, 0.2, 6.829335)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_4wdv8"]
+
 [sub_resource type="BoxMesh" id="BoxMesh_rga7q"]
 size = Vector3(20, 0.2, 20)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_6oujy"]
 size = Vector3(20.80724, 0.2, 15.826949)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_d46x8"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_4mrxx"]
 size = Vector3(1.6549377, 4.0687866, 0.24508667)
@@ -228,6 +240,8 @@ size = Vector3(3, 4.5, 1.5)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_hi6a0"]
 size = Vector3(3, 4.5, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_18clu"]
 
 [node name="World" type="Node3D" unique_id=167688059]
 
@@ -257,7 +271,7 @@ material_override = SubResource("StandardMaterial3D_e3hyu")
 mesh = SubResource("BoxMesh_rwgxs")
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="Walls/Wall1" unique_id=621257513]
-transform = Transform3D(0.10102175, 0, 0, 0, 0.14376816, 0, 0, 0, 1, -5.230051, 2.5416117, -0.0009293556)
+transform = Transform3D(0.10102175, 0, 0, 0, 0.27013874, 0, 0, 0, 1, -5.230051, 2.5416117, -0.0009293556)
 material_override = SubResource("StandardMaterial3D_e3hyu")
 mesh = SubResource("BoxMesh_f17e3")
 
@@ -456,7 +470,7 @@ transform = Transform3D(0.2859589, 0, 0, 0, 0.8231512, 0, 0, 0, 1, 0, 0.71945894
 light_color = Color(0.16332597, 0.23054624, 0.25438124, 1)
 light_specular = 0.15
 shadow_enabled = true
-spot_range = 7.0
+spot_range = 6.77
 spot_angle = 55.0
 
 [node name="Curtains by Poly by Google - 9bI1TGwmvzD" parent="." unique_id=1881426117 instance=ExtResource("13_o8fc1")]
@@ -509,6 +523,8 @@ shape = SubResource("BoxShape3D_2lf6f")
 
 [node name="MosquitoSystem" type="Node3D" parent="." unique_id=1009413021]
 script = ExtResource("17_lakw3")
+fly_chance = 0.1
+max_per_wave = 20
 
 [node name="SpawnPoints" type="Node3D" parent="MosquitoSystem" unique_id=1872844118]
 
@@ -641,7 +657,7 @@ material_override = SubResource("StandardMaterial3D_e3hyu")
 mesh = SubResource("BoxMesh_ggc52")
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="Walls2/Wall1" unique_id=396433357]
-transform = Transform3D(0.06424203, 0, 0, 0, 0.1642475, 0, 0, 0, 1.0000007, -0.5513059, 2.5692415, 0)
+transform = Transform3D(0.06424203, 0, 0, 0, 0.23929854, 0, 0, 0, 1.0000007, -0.5513059, 2.4343352, 0)
 material_override = SubResource("StandardMaterial3D_e3hyu")
 mesh = SubResource("BoxMesh_l8ah6")
 
@@ -684,6 +700,12 @@ shape = SubResource("BoxShape3D_817gm")
 [node name="Floor2" type="StaticBody3D" parent="." unique_id=1103146448]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.221863, -0.1, -21.72009)
 
+[node name="Standing lamp by jeremy - 7AqWZQIaCQf" parent="Floor2" unique_id=1366779376 instance=ExtResource("17_rga7q")]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, -1.1135583, 0.09999818, 16.18316)
+
+[node name="Slippers by J-Toastie - 2wR1M99UwP" parent="Floor2" unique_id=1489950058 instance=ExtResource("17_8u370")]
+transform = Transform3D(-0.44308692, 0, -0.89647865, 0, 1, 0, 0.89647865, 0, -0.44308692, 3.4386673, 0.15778649, 15.797593)
+
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Floor2" unique_id=2114068845]
 transform = Transform3D(1.2227654, 0, 0, 0, 1, 0, 0, 0, 0.3302, -3.884986, 0, 13.747337)
 material_override = SubResource("StandardMaterial3D_qfnet")
@@ -693,8 +715,15 @@ mesh = SubResource("BoxMesh_e75v4")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.9066248, 0, 13.8088)
 shape = SubResource("BoxShape3D_8u370")
 
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Floor2" unique_id=66460887]
+transform = Transform3D(1, 0, 0, 0, 1.6016006, 0, 0, 0, 0.88833225, -1.1849394, 2.200054, 16.242775)
+shape = SubResource("BoxShape3D_4wdv8")
+
 [node name="Floor3" type="StaticBody3D" parent="." unique_id=263660374]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.221863, -0.1, -21.72009)
+
+[node name="Root Scene" parent="Floor3" unique_id=1617902719 instance=ExtResource("17_l8ah6")]
+transform = Transform3D(32, 0, 0, 0, 32, 0, 0, 0, 32, 2.0496635, 0.11297366, 3.5998516)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Floor3" unique_id=702463853]
 transform = Transform3D(1.0647476, 0, 0, 0, 1, 0, 0, 0, 0.82057166, 2.9592028, 0, 2.6594563)
@@ -704,6 +733,18 @@ mesh = SubResource("BoxMesh_rga7q")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Floor3" unique_id=908338605]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4839401, 0, 2.6357403)
 shape = SubResource("BoxShape3D_6oujy")
+
+[node name="Root Scene6" parent="." unique_id=1281478766 instance=ExtResource("20_eo1xk")]
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 9.405038, 5.0329776, -18.347965)
+
+[node name="Root Scene4" parent="." unique_id=1106090415 instance=ExtResource("21_18clu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.079166, 1.6322469, -18.144997)
+
+[node name="Root Scene5" parent="." unique_id=1819030981 instance=ExtResource("21_18clu")]
+transform = Transform3D(-0.39289328, 0, -0.69687504, 0, 0.8, 0, 0.69687504, 0, -0.39289328, 8.95911, 1.5941105, -18.24984)
+
+[node name="Root Scene3" parent="." unique_id=2066012004 instance=ExtResource("22_4wdv8")]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 9.148038, 1.3619466, -18.34182)
 
 [node name="kitchenchair" parent="." unique_id=1077198374 instance=ExtResource("18_pm21f")]
 transform = Transform3D(4.056888, 0, 1.08704, 0, 4.2, 0, -1.08704, 0, 4.056888, 8.651854, 0.4890315, -19.38823)
@@ -737,6 +778,10 @@ transform = Transform3D(-4, 0, -6.039832e-07, 0, 4, 0, 6.039832e-07, 0, -4, 4.15
 
 [node name="cabinet2" parent="." unique_id=865659099 instance=ExtResource("20_kpybi")]
 transform = Transform3D(-4, 0, -6.039832e-07, 0, 4, 0, 6.039832e-07, 0, -4, 11.015963, 0, -25.285322)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1467971458]
+transform = Transform3D(-6.403323, 0, -2.5804556e-07, 0, 3.3186765, 0, 9.668748e-07, 0, -1.7089586, 11.049602, 0, -26.007168)
+shape = SubResource("BoxShape3D_d46x8")
 
 [node name="cabinet3" parent="." unique_id=206148718 instance=ExtResource("20_kpybi")]
 transform = Transform3D(-4, 0, -6.039832e-07, 0, 4, 0, 6.039832e-07, 0, -4, 7.5833926, 0, -25.285322)
@@ -772,27 +817,27 @@ transform = Transform3D(-4, 0, -3.496911e-07, 0, 4, 0, 3.496911e-07, 0, -4, 9.30
 transform = Transform3D(-4, 0, -6.039832e-07, 0, 4, 0, 6.039832e-07, 0, -4, 12.720522, 0, -25.285322)
 
 [node name="cabinetup" parent="." unique_id=1118780252 instance=ExtResource("23_munwf")]
-transform = Transform3D(-4, 0, -6.039832e-07, 0, 4, 0, 6.039832e-07, 0, -4, 4.1457825, 3.0963356, -26.144218)
+transform = Transform3D(-4, 0, -6.039832e-07, 0, 4, 0, 6.039832e-07, 0, -4, 4.1457825, 2.7322423, -26.144218)
 
 [node name="cabinetup2" parent="." unique_id=456712753 instance=ExtResource("23_munwf")]
-transform = Transform3D(-4, 0, -6.039832e-07, 0, 4, 0, 6.039832e-07, 0, -4, 5.893336, 3.0963356, -26.144218)
+transform = Transform3D(-4, 0, -6.039832e-07, 0, 4, 0, 6.039832e-07, 0, -4, 5.893336, 2.7322423, -26.144218)
 
 [node name="cabinetup3" parent="." unique_id=1517583186 instance=ExtResource("23_munwf")]
-transform = Transform3D(-4, 0, -6.039832e-07, 0, 4, 0, 6.039832e-07, 0, -4, 7.575694, 3.0963356, -26.144218)
+transform = Transform3D(-4, 0, -6.039832e-07, 0, 4, 0, 6.039832e-07, 0, -4, 7.575694, 2.7322423, -26.144218)
 
 [node name="cabinetup4" parent="." unique_id=1933604181 instance=ExtResource("23_munwf")]
-transform = Transform3D(-4, 0, -6.039832e-07, 0, 4, 0, 6.039832e-07, 0, -4, 12.727123, 3.0963356, -26.144218)
+transform = Transform3D(-4, 0, -6.039832e-07, 0, 4, 0, 6.039832e-07, 0, -4, 12.727123, 2.7322423, -26.144218)
 
 [node name="Door" parent="." unique_id=1697759745 instance=ExtResource("27_f17e3")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -6.4399705, 0, -4.6274734)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -6.4399705, -0.3640933, -4.6274734)
 required_waves = 5
 
 [node name="Door2" parent="." unique_id=529355926 instance=ExtResource("27_f17e3")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2.1297839, 0, -11.244473)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2.1297839, -0.3640933, -11.244473)
 required_waves = 10
 
 [node name="cabinetup5" parent="." unique_id=2100296278 instance=ExtResource("23_munwf")]
-transform = Transform3D(-4, 0, -6.039832e-07, 0, 4, 0, 6.039832e-07, 0, -4, 11.006551, 3.0963356, -26.144218)
+transform = Transform3D(-4, 0, -6.039832e-07, 0, 4, 0, 6.039832e-07, 0, -4, 11.006551, 2.7322423, -26.144218)
 
 [node name="christmas" parent="." unique_id=906125482 instance=ExtResource("24_xgqkh")]
 transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 16.199043, 1.0659003, -13.363566)
@@ -832,7 +877,7 @@ transform = Transform3D(0.2859589, 0, 0, 0, 0.8231512, 0, 0, 0, 1, 0, 0.71945894
 light_color = Color(0.16332597, 0.23054624, 0.25438124, 1)
 light_specular = 0.15
 shadow_enabled = true
-spot_range = 7.0
+spot_range = 5.924
 spot_angle = 55.0
 
 [node name="Curtains by Poly by Google - 9bI1TGwmvzD2" parent="." unique_id=1035625103 instance=ExtResource("13_o8fc1")]
@@ -861,10 +906,11 @@ script = ExtResource("36_x2olw")
 mosquito_system = NodePath("../MosquitoSystem")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="RoomEntry2" unique_id=233012825]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.0052457)
 shape = SubResource("BoxShape3D_l8ah6")
 
 [node name="RoomEntry3" type="Area3D" parent="." unique_id=912832266 node_paths=PackedStringArray("mosquito_system")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.534995, 2.3090253, -13.1290655)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.534995, 2.3090253, -12.571282)
 script = ExtResource("36_x2olw")
 room_number = 3
 mosquito_system = NodePath("../MosquitoSystem")
@@ -907,3 +953,15 @@ transform = Transform3D(1, 0, 1.4210855e-14, 0, 1.0000001, 0, -1.4210855e-14, 0,
 transform = Transform3D(1, 0, 1.4210855e-14, 0, 1.0000001, 0, -1.4210855e-14, 0, 1, 0, -0.7376509, 0)
 
 [node name="TimeLabel" type="Label3D" parent="InfoBoard3" unique_id=175855404]
+
+[node name="Christmas Decorations by Jakers_H - bUypzCDIYHe" parent="." unique_id=1602075349 instance=ExtResource("38_ggc52")]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 17.63522, 0.5134276, -26.113985)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Christmas Decorations by Jakers_H - bUypzCDIYHe" unique_id=1960291036]
+transform = Transform3D(2.9828327, 0, 0, 0, 1.6207017, 0, 0, 0, 2.5671496, 0, 0.07334471, 0)
+shape = SubResource("BoxShape3D_18clu")
+
+[node name="Pair of shoes by Poly by Google - 3MskwjG-x4L" parent="." unique_id=2018272411 instance=ExtResource("41_rga7q")]
+transform = Transform3D(0.33, 0, 0, 0, 0.33, 0, 0, 0, 0.33, 11.513035, 0.17339426, -6.63841)
+
+[editable path="Christmas Decorations by Jakers_H - bUypzCDIYHe"]

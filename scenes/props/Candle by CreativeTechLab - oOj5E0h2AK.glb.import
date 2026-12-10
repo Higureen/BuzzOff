@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://lj1gani5yu0d"
-path="res://.godot/imported/mustukas.glb-5631982d9993c30b84d7fe779a4f5d84.scn"
+uid="uid://bie0bdii6toyv"
+path="res://.godot/imported/Candle by CreativeTechLab - oOj5E0h2AK.glb-88fe1656b6e16a124f8df63f09fc8296.scn"
 
 [deps]
 
-source_file="res://assets/models/tools/mustukas.glb"
-dest_files=["res://.godot/imported/mustukas.glb-5631982d9993c30b84d7fe779a4f5d84.scn"]
+source_file="res://scenes/props/Candle by CreativeTechLab - oOj5E0h2AK.glb"
+dest_files=["res://.godot/imported/Candle by CreativeTechLab - oOj5E0h2AK.glb-88fe1656b6e16a124f8df63f09fc8296.scn"]
 
 [params]
 

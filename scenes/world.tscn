@@ -553,8 +553,20 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.9722903, -2.9978943)
 [node name="Marker3D2" type="Marker3D" parent="MosquitoSystem/Room2SpawnPoints" unique_id=994008229]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.034802, 3.2045367, 2.8747296)
 
+[node name="Marker3D4" type="Marker3D" parent="MosquitoSystem/Room2SpawnPoints" unique_id=601321132]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2938628, 4.31812, -2.4980335)
+
 [node name="Marker3D3" type="Marker3D" parent="MosquitoSystem/Room2SpawnPoints" unique_id=1276478212]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4262466, 3.164932, 3.0223608)
+
+[node name="Marker3D5" type="Marker3D" parent="MosquitoSystem/Room2SpawnPoints" unique_id=1491650869]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.4305205, 4.31812, 2.7914968)
+
+[node name="Marker3D6" type="Marker3D" parent="MosquitoSystem/Room2SpawnPoints" unique_id=474390182]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5754502, 4.31812, 2.7914968)
+
+[node name="Marker3D7" type="Marker3D" parent="MosquitoSystem/Room2SpawnPoints" unique_id=1382527597]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.985285, 2.3152106, -2.0838242)
 
 [node name="Room2PerchPoints" type="Node3D" parent="MosquitoSystem" unique_id=756852629]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3045888, -9.273556)
@@ -579,6 +591,24 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.364379, 4.132792, -9.470942
 
 [node name="Marker3D3" type="Marker3D" parent="MosquitoSystem/Room3SpawnPoints" unique_id=1689948169]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.950633, 4.7759156, 0)
+
+[node name="Marker3D4" type="Marker3D" parent="MosquitoSystem/Room3SpawnPoints" unique_id=1591959965]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4533281, 4.345596, 2.8604527)
+
+[node name="Marker3D5" type="Marker3D" parent="MosquitoSystem/Room3SpawnPoints" unique_id=47856999]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2557335, 4.345596, 5.863332)
+
+[node name="Marker3D6" type="Marker3D" parent="MosquitoSystem/Room3SpawnPoints" unique_id=1747275627]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.654641, 4.939674, -0.5703316)
+
+[node name="Marker3D7" type="Marker3D" parent="MosquitoSystem/Room3SpawnPoints" unique_id=2028950442]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8516133, 4.0490007, -8.55863)
+
+[node name="Marker3D8" type="Marker3D" parent="MosquitoSystem/Room3SpawnPoints" unique_id=2051962695]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.064379, 4.0490007, -3.56176)
+
+[node name="Marker3D9" type="Marker3D" parent="MosquitoSystem/Room3SpawnPoints" unique_id=1861470763]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.843851, 4.0490007, 4.8308077)
 
 [node name="Room3PerchPoints" type="Node3D" parent="MosquitoSystem" unique_id=786269773]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1207256, 0, -17.43331)

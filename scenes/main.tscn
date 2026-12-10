@@ -4,6 +4,8 @@
 [ext_resource type="Script" uid="uid://b5wkeqhrvx0i7" path="res://scripts/vr_game.gd" id="1_trceg"]
 [ext_resource type="PackedScene" uid="uid://bl2nuu3qhlb5k" path="res://addons/godot-xr-tools/functions/movement_direct.tscn" id="2_choun"]
 [ext_resource type="PackedScene" uid="uid://l2n30mpbkdyw" path="res://addons/godot-xr-tools/hands/scenes/lowpoly/right_hand_low.tscn" id="2_tbgi4"]
+[ext_resource type="Shader" uid="uid://bds3ym1fbf448" path="res://shaders/damage_overlay.gdshader" id="2_trceg"]
+[ext_resource type="Script" uid="uid://bm5oi1dly3luf" path="res://scenes/damage_overlay.gd" id="3_a8y0u"]
 [ext_resource type="Script" uid="uid://cqq82nqhnqcvf" path="res://scripts/tools/tool_slot.gd" id="3_choun"]
 [ext_resource type="PackedScene" uid="uid://clc5dre31iskm" path="res://addons/godot-xr-tools/xr/start_xr.tscn" id="3_tefeu"]
 [ext_resource type="PackedScene" uid="uid://dse052p3ppiuy" path="res://scenes/world.tscn" id="4_o6xl0"]
@@ -14,6 +16,15 @@
 
 [sub_resource type="BoxMesh" id="BoxMesh_ya4ey"]
 size = Vector3(0.2, 1.7, 0.2)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jkv2x"]
+render_priority = 100
+shader = ExtResource("2_trceg")
+shader_parameter/intensity = 0.0
+shader_parameter/tint = Color(0.8, 0, 0, 1)
+
+[sub_resource type="QuadMesh" id="QuadMesh_jbj1t"]
+size = Vector2(2, 2)
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_ya4ey"]
 radius = 0.3
@@ -37,6 +48,13 @@ visible = false
 pixel_size = 0.001
 no_depth_test = true
 font_size = 36
+
+[node name="DamageOverlay" type="MeshInstance3D" parent="XROrigin3D/XRCamera3D" unique_id=228017124]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
+material_override = SubResource("ShaderMaterial_jkv2x")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_jbj1t")
+script = ExtResource("3_a8y0u")
 
 [node name="LeftHand" type="XRController3D" parent="XROrigin3D" unique_id=1129842891]
 tracker = &"left_hand"

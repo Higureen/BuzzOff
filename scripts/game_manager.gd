@@ -3,6 +3,7 @@ extends Node
 signal game_data_changed
 signal run_ended
 signal waves_changed
+signal player_bitten
 
 const MAX_HEALTH: int = 5
 const BITE_COOLDOWN: float = 2.0
@@ -190,6 +191,7 @@ func try_bite_player() -> bool:
 
 	_bite_cooldown_left = BITE_COOLDOWN
 	health -= 1
+	player_bitten.emit()
 	_play_bite_sound()
 	
 	if health == 0:

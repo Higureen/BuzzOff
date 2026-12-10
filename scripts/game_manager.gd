@@ -22,7 +22,7 @@ const WEAPON_DAMAGE := {
 const KILL_SOUNDS := {
 	"newspaper": {"path": "res://assets/audio/laikrascio.mp3", "volume": 0.0},
 	"mustukas": {"path": "res://assets/audio/mustukas.wav", "volume": 2.0},
-	"bat": {"path": "res://assets/audio/nutrenkia.mp3", "volume": -20.0}
+	"bat": {"path": "res://assets/audio/nutrenkia.mp3", "volume": -30.0}
 }
 
 const ITEMS := {

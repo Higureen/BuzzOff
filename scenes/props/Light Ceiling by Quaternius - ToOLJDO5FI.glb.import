@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://brufoi2lrnctu"
-path="res://.godot/imported/rakete1.glb-40fbbf67b6cd15ea7b54cd9bd8d746a3.scn"
+uid="uid://cpkp841ngpv67"
+path="res://.godot/imported/Light Ceiling by Quaternius - ToOLJDO5FI.glb-f53f99309b8a65cb013a47120eb855bc.scn"
 
 [deps]
 
-source_file="res://assets/models/tools/rakete1.glb"
-dest_files=["res://.godot/imported/rakete1.glb-40fbbf67b6cd15ea7b54cd9bd8d746a3.scn"]
+source_file="res://scenes/props/Light Ceiling by Quaternius - ToOLJDO5FI.glb"
+dest_files=["res://.godot/imported/Light Ceiling by Quaternius - ToOLJDO5FI.glb-f53f99309b8a65cb013a47120eb855bc.scn"]
 
 [params]
 

@@ -32,12 +32,9 @@ radius = 0.3
 [node name="Main" type="Node3D" unique_id=1544125726]
 script = ExtResource("1_trceg")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=817014573]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.094075, 0.63315344)
-mesh = SubResource("BoxMesh_ya4ey")
-
 [node name="XROrigin3D" type="XROrigin3D" parent="." unique_id=92581575]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42347252, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5031835, 0)
 
 [node name="XRCamera3D" type="XRCamera3D" parent="XROrigin3D" unique_id=288085154]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)

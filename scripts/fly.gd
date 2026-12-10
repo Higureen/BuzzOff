@@ -5,6 +5,8 @@ extends Area3D
 @export var health_reward: int = 1
 @export var coin_reward: int = 5
 @export var lifetime: float = 30.0
+@export var turn_speed: float = 8.0
+@export var model_yaw_offset_deg: float = 0.0
 
 var habitat: Node
 var is_dead: bool = false
@@ -46,7 +48,21 @@ func take_damage(weapon: String = "") -> void:
 	GameManager.fly_killed(health_reward, coin_reward)
 	queue_free()
 
+func _face_direction(movement: Vector3, delta: float) -> void:
+	if movement.length_squared() < 0.0000001:
+		return
 
+	var dir := movement.normalized()
+	if absf(dir.y) > 0.98:   # looking_at breaks when parallel to UP
+		return
+
+	var target := Basis.looking_at(dir, Vector3.UP) \
+		* Basis(Vector3.UP, deg_to_rad(model_yaw_offset_deg))
+
+	var t := 1.0 - exp(-turn_speed * delta)
+	var q := global_basis.get_rotation_quaternion().slerp(target.get_rotation_quaternion(), t)
+	global_basis = Basis(q)
+	
 func _physics_process(delta: float) -> void:
 	if is_dead or habitat == null or not GameManager.run_active:
 		return
@@ -90,7 +106,9 @@ func _physics_process(delta: float) -> void:
 	elif _wander_timer <= 0.0 or global_position.distance_to(_target) < 0.1:
 		_pick_wander_target(camera.global_position)
 
+	var before := global_position
 	_move_toward(_target, speed, delta, camera.global_position)
+	_face_direction(global_position - before, delta)
 
 
 func _pick_wander_target(center: Vector3) -> void:

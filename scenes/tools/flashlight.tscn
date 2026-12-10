@@ -1,22 +1,16 @@
 [gd_scene format=3 uid="uid://bb10qp53omowi"]
 
 [ext_resource type="Script" uid="uid://db14dlsvq51mj" path="res://scripts/tools/flashlight.gd" id="1_nnxok"]
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_0kh7f"]
-top_radius = 0.025
-bottom_radius = 0.025
-height = 0.18
+[ext_resource type="PackedScene" uid="uid://36luyicmgrw6" path="res://assets/models/tools/flashlight.glb" id="2_ameej"]
 
 [node name="Flashlight" type="Node3D" unique_id=897109619]
 script = ExtResource("1_nnxok")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=650107482]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, -0.09)
-mesh = SubResource("CylinderMesh_0kh7f")
+[node name="MeshInstance3D" parent="." unique_id=1628120789 instance=ExtResource("2_ameej")]
+transform = Transform3D(-0.16494077, 0, -2.5468255e-08, 0, 0.14071079, 0, 1.441958e-08, 0, -0.2913229, 0.008964065, -0.10020073, -0.20283526)
 
 [node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=644902431]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.19)
-visible = false
 light_energy = 3.0
 shadow_enabled = true
 spot_angle = 30.0

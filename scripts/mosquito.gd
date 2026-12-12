@@ -9,7 +9,13 @@ enum State { APPROACH, FLEE, LANDING, RESTING }
 @export var flee_speed: float = 1.8
 @export var reward: int = 1
 @export var attack_interval: float = 6.0
+@export var attack_warning_time: float = 0.65
 
+var _attack_prepared: bool = false
+var _attack_warning_left: float = 0.0
+var _normal_buzz_pitch: float = 1.0
+var _attack_material: StandardMaterial3D
+var _warning_meshes: Array[MeshInstance3D] = []
 var is_fast: bool = false
 var _next_attack: float = 0.0
 var habitat: Node
@@ -61,6 +67,8 @@ func _ready() -> void:
 	else:
 		buzz.pitch_scale = randf_range(0.94, 1.06)
 	_next_attack = attack_interval * randf_range(0.7, 1.3)
+	_normal_buzz_pitch = buzz.pitch_scale
+	_setup_attack_warning()
 
 func _face_direction(movement: Vector3, delta: float) -> void:
 	if movement.length_squared() < 0.0000001:
@@ -96,7 +104,8 @@ func take_damage(weapon: String = "") -> void:
 func flinch() -> void:
 	if is_dead:
 		return
-
+		
+	_reset_attack_warning()
 	_release_perch()
 	_avoid_timer = 0.0
 	state = State.FLEE
@@ -124,6 +133,7 @@ func _physics_process(delta: float) -> void:
 				break
 
 		if is_instance_valid(_threat):
+			_reset_attack_warning()
 			_release_perch()
 
 			if state != State.FLEE:
@@ -210,20 +220,55 @@ func _physics_process(delta: float) -> void:
 		State.APPROACH:
 			var head := camera.global_position
 			var distance := global_position.distance_to(head)
-			var attacking := _time >= _next_attack and distance < 1.0
+
+			var attacking: bool = (
+				_time >= _next_attack
+				and distance < 1.0
+				and habitat.is_route_clear(global_position, head)
+			)
 
 			if attacking:
+				# pirmiausia perspejame apie puolima
+				if not _attack_prepared:
+					_attack_prepared = true
+					_attack_warning_left = attack_warning_time
+					_set_attack_warning(true)
+
+				# trumpam sustojame ir atsisukame i zaideja
+				if _attack_warning_left > 0.0:
+					_attack_warning_left -= delta
+					_face_direction(
+						head - global_position,
+						delta
+					)
+					return
+
+				# po perspejimo puolame
 				target = head
 				speed = attack_speed
 
-				if distance <= 0.23 and habitat.is_route_clear(global_position, head):
+				if (
+					distance <= 0.23
+					and habitat.is_route_clear(
+						global_position, head
+					)
+				):
 					if GameManager.try_bite_player():
-						_next_attack = _time + attack_interval * randf_range(0.85, 1.15)
+						_reset_attack_warning()
+
+						_next_attack = (
+							_time
+							+ attack_interval
+							* randf_range(0.85, 1.15)
+						)
+
 						_avoid_timer = 0.0
 						state = State.FLEE
 						_timer = 1.0
 						return
 			else:
+				_reset_attack_warning()
+
 				target = head + Vector3(
 					sin(_time * 0.8 + _phase) * 0.65,
 					sin(_time * 1.3 + _phase) * 0.12,
@@ -235,9 +280,15 @@ func _physics_process(delta: float) -> void:
 
 				if is_instance_valid(_perch):
 					state = State.LANDING
-					_landing_target = _perch.global_position + Vector3.UP * 0.08
+					_landing_target = (
+						_perch.global_position
+						+ Vector3.UP * 0.08
+					)
+
 					_timer = (
-						global_position.distance_to(_landing_target)
+						global_position.distance_to(
+							_landing_target
+						)
 						/ maxf(approach_speed, 0.1)
 						+ 3.0
 					)
@@ -337,6 +388,7 @@ func _move_toward(
 
 
 func _start_approach() -> void:
+	_reset_attack_warning()
 	state = State.APPROACH
 	_timer = randf_range(5.0, 9.0)
 	_avoid_timer = 0.0
@@ -347,3 +399,30 @@ func _release_perch() -> void:
 		habitat.release_perch(_perch, self)
 
 	_perch = null
+func _setup_attack_warning() -> void:
+	_attack_material = StandardMaterial3D.new()
+	_attack_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	_attack_material.albedo_color = Color(1.0, 0.15, 0.05)
+
+	for node in $MeshInstance3D.find_children(
+		"*", "MeshInstance3D", true, false
+	):
+		_warning_meshes.append(node as MeshInstance3D)
+
+
+func _set_attack_warning(active: bool) -> void:
+	for mesh in _warning_meshes:
+		mesh.material_overlay = _attack_material if active else null
+
+	buzz.pitch_scale = (
+		_normal_buzz_pitch * (1.12 if active else 1.0)
+	)
+
+
+func _reset_attack_warning() -> void:
+	if not _attack_prepared:
+		return
+
+	_attack_prepared = false
+	_attack_warning_left = 0.0
+	_set_attack_warning(false)

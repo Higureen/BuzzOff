@@ -66,8 +66,7 @@ func spawn_wave(count: int, wave: int) -> int:
 
 		var enemy: Area3D = MOSQUITO_SCENE.instantiate()
 		enemy.habitat = self
-		#enemy.hp = GameManager.room_number
-		enemy.hp = 2
+		enemy.hp = GameManager.room_number
 
 		if index < fast_count:
 			enemy.is_fast = true

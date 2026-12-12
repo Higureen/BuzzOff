@@ -6,7 +6,29 @@
 [ext_resource type="Script" uid="uid://ctor2pirlwvn4" path="res://scripts/desktop_tools.gd" id="4_o5noo"]
 [ext_resource type="PackedScene" uid="uid://bb10qp53omowi" path="res://scenes/tools/flashlight.tscn" id="4_s7yox"]
 [ext_resource type="PackedScene" uid="uid://dllrsodf4nok0" path="res://scenes/tools/newspaper.tscn" id="5_o5noo"]
+[ext_resource type="Shader" uid="uid://bds3ym1fbf448" path="res://shaders/damage_overlay.gdshader" id="7_40xt1"]
 [ext_resource type="PackedScene" uid="uid://fqqoq6ekuxfr" path="res://scenes/pause_menu.tscn" id="7_o5noo"]
+[ext_resource type="Script" uid="uid://bm5oi1dly3luf" path="res://scripts/damage_overlay.gd" id="8_cgufl"]
+[ext_resource type="AudioStream" uid="uid://bmb2k78ovul0l" path="res://assets/audio/skaudaSound.wav" id="9_r474t"]
+[ext_resource type="AudioStream" uid="uid://chbvrjsni5dm3" path="res://assets/audio/auu.wav" id="10_ixcbn"]
+[ext_resource type="PackedScene" uid="uid://b4kad2kuba1yn" path="res://addons/godot-xr-tools/hands/scenes/lowpoly/left_hand_low.tscn" id="11_mh33w"]
+[ext_resource type="PackedScene" uid="uid://bl2nuu3qhlb5k" path="res://addons/godot-xr-tools/functions/movement_direct.tscn" id="12_p7iml"]
+[ext_resource type="Script" uid="uid://cqq82nqhnqcvf" path="res://scripts/tools/tool_slot.gd" id="13_ltvuy"]
+[ext_resource type="PackedScene" uid="uid://l2n30mpbkdyw" path="res://addons/godot-xr-tools/hands/scenes/lowpoly/right_hand_low.tscn" id="14_ksn00"]
+[ext_resource type="PackedScene" uid="uid://b6bk2pj8vbj28" path="res://addons/godot-xr-tools/functions/movement_turn.tscn" id="15_7aecj"]
+[ext_resource type="PackedScene" uid="uid://diyu06cw06syv" path="res://addons/godot-xr-tools/player/player_body.tscn" id="16_f6ydl"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ryxw7"]
+render_priority = 100
+shader = ExtResource("7_40xt1")
+shader_parameter/intensity = 0.0
+shader_parameter/tint = Color(0.8, 0, 0, 1)
+
+[sub_resource type="QuadMesh" id="QuadMesh_gqpf8"]
+size = Vector2(2, 2)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_k731l"]
+radius = 0.3
 
 [node name="DesktopTest" type="Node3D" unique_id=1252088272]
 script = ExtResource("1_qhnx8")
@@ -19,7 +41,6 @@ current = true
 script = ExtResource("2_el817")
 
 [node name="DesktopTools" type="Node3D" parent="Camera3D" unique_id=1290012499]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.7, 0)
 script = ExtResource("4_o5noo")
 
 [node name="Flashlight" parent="Camera3D/DesktopTools" unique_id=897109619 instance=ExtResource("4_s7yox")]
@@ -27,5 +48,73 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, -0.05, -0.35)
 
 [node name="Newspaper" parent="Camera3D/DesktopTools" unique_id=338518248 instance=ExtResource("5_o5noo")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, -0.2, -0.35)
+
+[node name="XROrigin3D" type="XROrigin3D" parent="Camera3D" unique_id=2055210459]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5031835, 0)
+
+[node name="XRCamera3D" type="XRCamera3D" parent="Camera3D/XROrigin3D" unique_id=810602145]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+
+[node name="EquipmentMenu" type="Label3D" parent="Camera3D/XROrigin3D/XRCamera3D" unique_id=375673234]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
+visible = false
+pixel_size = 0.001
+no_depth_test = true
+font_size = 36
+
+[node name="DamageOverlay" type="MeshInstance3D" parent="Camera3D/XROrigin3D/XRCamera3D" unique_id=1187824585]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
+material_override = SubResource("ShaderMaterial_ryxw7")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_gqpf8")
+script = ExtResource("8_cgufl")
+
+[node name="WarningSound" type="AudioStreamPlayer" parent="Camera3D/XROrigin3D/XRCamera3D/DamageOverlay" unique_id=347285522]
+stream = ExtResource("9_r474t")
+
+[node name="WarningSound2" type="AudioStreamPlayer" parent="Camera3D/XROrigin3D/XRCamera3D/DamageOverlay" unique_id=3958756]
+stream = ExtResource("10_ixcbn")
+
+[node name="LeftHand" type="XRController3D" parent="Camera3D/XROrigin3D" unique_id=1999239174]
+tracker = &"left_hand"
+pose = &"grip"
+
+[node name="DoorHandArea" type="Area3D" parent="Camera3D/XROrigin3D/LeftHand" unique_id=2100999298 groups=["hand"]]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Camera3D/XROrigin3D/LeftHand/DoorHandArea" unique_id=53864240]
+shape = SubResource("SphereShape3D_k731l")
+
+[node name="LeftHand" parent="Camera3D/XROrigin3D/LeftHand" unique_id=1988123419 instance=ExtResource("11_mh33w")]
+
+[node name="MovementDirect" parent="Camera3D/XROrigin3D/LeftHand" unique_id=702870867 instance=ExtResource("12_p7iml")]
+max_speed = 2.0
+strafe = true
+
+[node name="ToolSlot" type="Node3D" parent="Camera3D/XROrigin3D/LeftHand" unique_id=710748301]
+script = ExtResource("13_ltvuy")
+
+[node name="RightHand" type="XRController3D" parent="Camera3D/XROrigin3D" unique_id=301111470]
+tracker = &"right_hand"
+pose = &"grip"
+
+[node name="DoorHandArea" type="Area3D" parent="Camera3D/XROrigin3D/RightHand" unique_id=357892672 groups=["hand"]]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Camera3D/XROrigin3D/RightHand/DoorHandArea" unique_id=1569778812]
+shape = SubResource("SphereShape3D_k731l")
+
+[node name="RightHand" parent="Camera3D/XROrigin3D/RightHand" unique_id=1869048597 instance=ExtResource("14_ksn00")]
+
+[node name="MovementTurn" parent="Camera3D/XROrigin3D/RightHand" unique_id=1810498795 instance=ExtResource("15_7aecj")]
+
+[node name="ToolSlot" type="Node3D" parent="Camera3D/XROrigin3D/RightHand" unique_id=1176253452]
+script = ExtResource("13_ltvuy")
+
+[node name="PlayerBody" parent="Camera3D/XROrigin3D" unique_id=1783107693 instance=ExtResource("16_f6ydl")]
 
 [node name="PauseMenu" parent="." unique_id=144022820 instance=ExtResource("7_o5noo")]

@@ -58,7 +58,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
 
 [node name="EquipmentMenu" type="Label3D" parent="Camera3D/XROrigin3D/XRCamera3D" unique_id=375673234]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
-visible = false
 pixel_size = 0.001
 no_depth_test = true
 font_size = 36

@@ -29,17 +29,17 @@ viewport_path = NodePath("SubviewPort")
 [node name="WristWatch" type="Node3D" unique_id=854867932]
 
 [node name="Strap" type="MeshInstance3D" parent="." unique_id=132525567]
-transform = Transform3D(1, 0, 0, 0, 0.6, 0, 0, 0, 0.65, 0, 0, -0.032)
+transform = Transform3D(1, 0, 0, 0, 1.6, 0, 0, 0, 0.65, 0, 0, -0.032)
 mesh = SubResource("TorusMesh_04wur")
 surface_material_override/0 = SubResource("StandardMaterial3D_04wur")
 
 [node name="Body" type="MeshInstance3D" parent="." unique_id=1762545808]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, -0.006)
 mesh = SubResource("CylinderMesh_m81h6")
 surface_material_override/0 = SubResource("StandardMaterial3D_bk5de")
 
 [node name="Screen" type="Sprite3D" parent="." unique_id=203830009]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.01)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.001)
 pixel_size = 0.0002
 texture = SubResource("ViewportTexture_m81h6")
 

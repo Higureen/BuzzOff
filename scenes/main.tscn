@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://diyu06cw06syv" path="res://addons/godot-xr-tools/player/player_body.tscn" id="4_ya4ey"]
 [ext_resource type="PackedScene" uid="uid://b6bk2pj8vbj28" path="res://addons/godot-xr-tools/functions/movement_turn.tscn" id="5_eb6dy"]
 [ext_resource type="AudioStream" uid="uid://chbvrjsni5dm3" path="res://assets/audio/auu.wav" id="5_jkv2x"]
+[ext_resource type="PackedScene" uid="uid://bj6wdakagluig" path="res://scenes/wrist_watch.tscn" id="9_jbj1t"]
 [ext_resource type="Script" uid="uid://1tsyeqqtooru" path="res://scripts/tools/equipment_manager.gd" id="11_ya4ey"]
 [ext_resource type="PackedScene" uid="uid://fqqoq6ekuxfr" path="res://scenes/pause_menu.tscn" id="12_eb6dy"]
 
@@ -78,7 +79,11 @@ strafe = true
 [node name="ToolSlot" type="Node3D" parent="XROrigin3D/LeftHand" unique_id=2109438800]
 script = ExtResource("3_choun")
 
+[node name="WristWatch" parent="XROrigin3D/LeftHand" unique_id=854867932 instance=ExtResource("9_jbj1t")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.008, 0.05, 0.02)
+
 [node name="RightHand" type="XRController3D" parent="XROrigin3D" unique_id=1085244825]
+visible = false
 tracker = &"right_hand"
 pose = &"grip"
 

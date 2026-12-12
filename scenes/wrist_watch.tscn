@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://bj6wdakagluig"]
+
+[ext_resource type="Script" uid="uid://cvnu638tncfve" path="res://scripts/watch_ui.gd" id="1_04wur"]
+
+[sub_resource type="TorusMesh" id="TorusMesh_04wur"]
+inner_radius = 0.025
+outer_radius = 0.035
+rings = 32
+ring_segments = 12
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_04wur"]
+albedo_color = Color(0.16924527, 0.1692453, 0.16924527, 1)
+roughness = 0.9
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_m81h6"]
+top_radius = 0.032
+bottom_radius = 0.032
+height = 0.012
+radial_segments = 48
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bk5de"]
+albedo_color = Color(0.2789908, 0.27899083, 0.27899083, 1)
+metallic = 0.5
+roughness = 0.35
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_m81h6"]
+viewport_path = NodePath("SubviewPort")
+
+[node name="WristWatch" type="Node3D" unique_id=854867932]
+
+[node name="Strap" type="MeshInstance3D" parent="." unique_id=132525567]
+transform = Transform3D(1, 0, 0, 0, 0.6, 0, 0, 0, 0.65, 0, 0, -0.032)
+mesh = SubResource("TorusMesh_04wur")
+surface_material_override/0 = SubResource("StandardMaterial3D_04wur")
+
+[node name="Body" type="MeshInstance3D" parent="." unique_id=1762545808]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+mesh = SubResource("CylinderMesh_m81h6")
+surface_material_override/0 = SubResource("StandardMaterial3D_bk5de")
+
+[node name="Screen" type="Sprite3D" parent="." unique_id=203830009]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.01)
+pixel_size = 0.0002
+texture = SubResource("ViewportTexture_m81h6")
+
+[node name="SubviewPort" type="SubViewport" parent="." unique_id=1777484442]
+transparent_bg = true
+size = Vector2i(256, 256)
+render_target_update_mode = 4
+
+[node name="WatchUI" type="Control" parent="SubviewPort" unique_id=247546049]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 256.0
+offset_bottom = 256.0
+mouse_filter = 2
+script = ExtResource("1_04wur")

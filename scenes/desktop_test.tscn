@@ -17,6 +17,7 @@
 [ext_resource type="PackedScene" uid="uid://l2n30mpbkdyw" path="res://addons/godot-xr-tools/hands/scenes/lowpoly/right_hand_low.tscn" id="14_ksn00"]
 [ext_resource type="PackedScene" uid="uid://b6bk2pj8vbj28" path="res://addons/godot-xr-tools/functions/movement_turn.tscn" id="15_7aecj"]
 [ext_resource type="PackedScene" uid="uid://diyu06cw06syv" path="res://addons/godot-xr-tools/player/player_body.tscn" id="16_f6ydl"]
+[ext_resource type="PackedScene" uid="uid://bj6wdakagluig" path="res://scenes/wrist_watch.tscn" id="17_cgufl"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ryxw7"]
 render_priority = 100
@@ -116,5 +117,8 @@ shape = SubResource("SphereShape3D_k731l")
 script = ExtResource("13_ltvuy")
 
 [node name="PlayerBody" parent="Camera3D/XROrigin3D" unique_id=1783107693 instance=ExtResource("16_f6ydl")]
+
+[node name="WristWatch" parent="Camera3D" unique_id=854867932 instance=ExtResource("17_cgufl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, -0.1, -0.4)
 
 [node name="PauseMenu" parent="." unique_id=144022820 instance=ExtResource("7_o5noo")]

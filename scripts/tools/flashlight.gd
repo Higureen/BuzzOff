@@ -1,6 +1,7 @@
 extends HandTool
 
 @onready var light: SpotLight3D = $SpotLight3D
+@onready var click_sound: AudioStreamPlayer3D = $ClickSound
 
 var switched_on: bool = false
 
@@ -13,16 +14,23 @@ func _ready() -> void:
 func on_trigger_pressed() -> void:
 	switched_on = not switched_on
 	light.visible = switched_on
+	_play_click()
 
-	print(
-		"Žibintuvėlis: ", switched_on,
-		" | Matomas: ", light.is_visible_in_tree()
-	)
 
 func on_unequipped() -> void:
+	if switched_on:
+		_play_click()   # remove this line if you don't want a click when it is put away
+
 	switched_on = false
 	light.visible = false
 
+
+func _play_click() -> void:
+	if click_sound == null:
+		return
+
+	click_sound.pitch_scale = randf_range(0.97, 1.03)
+	click_sound.play()
 
 func illuminates(target: Vector3) -> bool:
 	if not switched_on or not light.is_visible_in_tree():

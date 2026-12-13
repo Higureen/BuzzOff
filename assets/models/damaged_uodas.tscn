@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dyhqvy32tythm"]
+
+[ext_resource type="PackedScene" uid="uid://cgfxvhpcrnu5p" path="res://assets/models/entities/damagedUodas.glb" id="1_jlh3h"]
+
+[node name="damagedUodas" unique_id=655519713 instance=ExtResource("1_jlh3h")]
+
+[node name="Skeleton3D" parent="Armature" parent_id_path=PackedInt32Array(1652908443) index="0" unique_id=1520275904]
+bones/0/rotation = Quaternion(0, 0.6706594, 0.7417654, 0)
+bones/1/rotation = Quaternion(-0.008456175, -0.10688801, 0.994199, -0.008484673)
+bones/2/rotation = Quaternion(0.11725552, -0.021099566, -0.008773133, 0.99283886)
+bones/3/position = Vector3(0.008620841, -0.0058125067, 0.005779758)
+bones/3/rotation = Quaternion(0.54680526, -0.046865243, -0.07414322, 0.8326527)
+bones/4/rotation = Quaternion(-0.5284861, 0.020651381, 0.063139044, 0.8463388)
+bones/5/position = Vector3(-0.0086208405, -0.005812507, 0.0057797544)
+bones/5/rotation = Quaternion(0.5472834, 0.014283342, 0.047224615, 0.83549184)
+bones/6/rotation = Quaternion(-0.5316434, -0.02041544, -0.06321572, 0.84435916)

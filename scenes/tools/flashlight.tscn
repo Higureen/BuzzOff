@@ -2,15 +2,19 @@
 
 [ext_resource type="Script" uid="uid://db14dlsvq51mj" path="res://scripts/tools/flashlight.gd" id="1_nnxok"]
 [ext_resource type="PackedScene" uid="uid://36luyicmgrw6" path="res://assets/models/tools/flashlight.glb" id="2_ameej"]
+[ext_resource type="AudioStream" uid="uid://dlvqg00e5lnv5" path="res://assets/audio/flashlight_sound.mp3" id="3_yayvt"]
 
 [node name="Flashlight" type="Node3D" unique_id=897109619]
 script = ExtResource("1_nnxok")
 
 [node name="MeshInstance3D" parent="." unique_id=1628120789 instance=ExtResource("2_ameej")]
-transform = Transform3D(-0.16494077, 0, -2.5468255e-08, 0, 0.14071079, 0, 1.441958e-08, 0, -0.2913229, 0.008964065, -0.10020073, -0.20283526)
+transform = Transform3D(-0.4, 0, -7.215636e-08, 0, 0.357, 0, 6.039832e-08, 0, -0.47787, 0.018439744, -0.2538085, -0.25887316)
 
 [node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=644902431]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.19)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.25665206)
 light_energy = 3.0
 shadow_enabled = true
 spot_angle = 30.0
+
+[node name="ClickSound" type="AudioStreamPlayer3D" parent="." unique_id=717425217]
+stream = ExtResource("3_yayvt")

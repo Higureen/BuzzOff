@@ -31,7 +31,7 @@ size = Vector2(2, 2)
 [sub_resource type="SphereShape3D" id="SphereShape3D_k731l"]
 radius = 0.3
 
-[node name="DesktopTest" type="Node3D" unique_id=1252088272]
+[node name="Flashlight" type="Node3D" unique_id=1252088272]
 script = ExtResource("1_qhnx8")
 
 [node name="World" parent="." unique_id=167688059 instance=ExtResource("1_c54ik")]
